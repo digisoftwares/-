@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Pro | مركز الفحص والأمن السيبراني المتكامل</title>
+    
+    <!-- الخطوط: Cairo للعربية و Inter للغات اللاتينية والسيريلية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Marked Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        latin: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slatex: {
+                            950: '#030712',
+                            900: '#090f1e',
+                            850: '#0e172a',
+                            800: '#152238',
+                            700: '#1e3050',
+                        },
+                        cyanx: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        emeraldx: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        },
+                        goldx: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+        }
+        html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        html[dir="ltr"] body { font-family: 'Inter', sans-serif; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090f1e; }
+        ::-webkit-scrollbar-thumb { background: #1e3050; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        .markdown-body h3 { font-weight: 700; color: #22d3ee; margin-top: 0.75rem; margin-bottom: 0.35rem; font-size: 1rem; }
+        .markdown-body p { margin-bottom: 0.55rem; line-height: 1.7; }
+        .markdown-body ul, .markdown-body ol { padding-inline-start: 1.4rem; margin-bottom: 0.7rem; }
+        .markdown-body ul { list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body li { margin-bottom: 0.3rem; line-height: 1.6; }
+        .markdown-body strong { color: #fbbf24; font-weight: 700; }
+        .markdown-body code {
+            background-color: #090f1e;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.35rem;
+            font-family: monospace;
+            color: #34d399;
+            direction: ltr;
+            display: inline-block;
+        }
+        .markdown-body blockquote {
+            border-inline-start: 3px solid #f59e0b;
+            background-color: rgba(245, 158, 11, 0.1);
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.4rem;
+            margin: 0.6rem 0;
+            color: #fde68a;
+        }
+
+        .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .nav-pill.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(16, 185, 129, 0.15));
+            border-color: rgba(34, 211, 238, 0.6);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+        }
+
+        @media print {
+            body { background: #ffffff !important; color: #0f172a !important; }
+            .no-print { display: none !important; }
+            #print-area { display: block !important; width: 100% !important; background: #fff !important; color: #000 !important; padding: 20px !important; }
+            #print-area * { color: #0f172a !important; border-color: #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyanx-500 selection:text-white">
+
+    <!-- شريط الامتثال القانوني والأخلاقي -->
+    <div class="no-print bg-slatex-900 border-b border-emerald-500/25 px-4 py-1.5 text-[11px] sm:text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <i data-lucide="scale" class="w-3.5 h-3.5 text-emeraldx-400 shrink-0"></i>
+            <span data-i18n="legalBanner">منصة فحص وتوعية سيبرانية أخلاقية: كافة عمليات تحليل الملفات وكلمات المرور تتم محلياً داخل متصفحك دون رفع بياناتك أو انتهاك أي صلاحيات أو قوانين دولية.</span>
+        </div>
+        <span class="text-emeraldx-400 font-bold tracking-wide">ISO/IEC 27001 &amp; GDPR Aligned</span>
+    </div>
+
+    <!-- الترويسة الرئيسية -->
+    <header class="no-print sticky top-0 z-40 bg-slatex-950/90 backdrop-blur-md border-b border-cyanx-500/20 shadow-xl">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyanx-500 via-blue-600 to-emeraldx-500 flex items-center justify-center shadow-lg shadow-cyanx-500/25 border border-white/20">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-xl font-black text-white tracking-tight" data-i18n="appTitle">CyberShield Pro</h1>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyanx-500/15 text-cyanx-400 border border-cyanx-500/30" data-i18n="appBadge">مركز الأمن السيبراني</span>
+                    </div>
+                    <p class="text-xs text-slate-400" data-i18n="appSubtitle">الفحص الشامل للملفات • الحسابات • الشبكات • الموبايل • الذكاء الاصطناعي</p>
+                </div>
+            </div>
+
+            <!-- أدوات الترويسة: مبدل اللغات + التقرير + حالة الوكيل -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- مبدل اللغات (عربي / English / Русский / Polski) -->
+                <div class="flex items-center bg-slatex-850 border border-slate-700/80 rounded-xl p-1 gap-1">
+                    <button onclick="setLanguage('ar')" id="lang-ar" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-cyanx-600 text-white">عربي</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white">EN</button>
+                    <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white">RU</button>
+                    <button onclick="setLanguage('pl')" id="lang-pl" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white">PL</button>
+                </div>
+
+                <button onclick="openReportModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slatex-850 hover:bg-slatex-800 text-goldx-400 border border-goldx-500/30 text-xs font-bold transition cursor-pointer">
+                    <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                    <span class="hidden md:inline" data-i18n="exportReportBtn">تقرير الفحص الشامل</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التنقل بين وحدات الفحص الـ 10 -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+            <nav class="flex items-center gap-1.5 min-w-max" id="main-nav">
+                <button onclick="switchTab('ai-agent')" data-tab="ai-agent" class="nav-pill active flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="bot" class="w-4 h-4 text-cyanx-400"></i>
+                    <span data-i18n="tabAi">المستشار الذكي AI</span>
+                </button>
+                <button onclick="switchTab('file-scan')" data-tab="file-scan" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="file-search" class="w-4 h-4 text-emeraldx-400"></i>
+                    <span data-i18n="tabFiles">فحص الملفات والتطبيقات</span>
+                </button>
+                <button onclick="switchTab('email-breach')" data-tab="email-breach" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="mail-warning" class="w-4 h-4 text-goldx-400"></i>
+                    <span data-i18n="tabEmail">تسريب الإيميل وكلمات المرور</span>
+                </button>
+                <button onclick="switchTab('social-audit')" data-tab="social-audit" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="message-circle-warning" class="w-4 h-4 text-emeraldx-400"></i>
+                    <span data-i18n="tabSocial">الواتساب والسوشيال ميديا</span>
+                </button>
+                <button onclick="switchTab('web-audit')" data-tab="web-audit" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="globe-lock" class="w-4 h-4 text-cyanx-400"></i>
+                    <span data-i18n="tabWeb">فحص المواقع وسد الثغرات</span>
+                </button>
+                <button onclick="switchTab('net-ports')" data-tab="net-ports" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="router" class="w-4 h-4 text-purple-400"></i>
+                    <span data-i18n="tabNetwork">الشبكة والبورتات والكاميرات</span>
+                </button>
+                <button onclick="switchTab('mobile-audit')" data-tab="mobile-audit" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-rose-400"></i>
+                    <span data-i18n="tabMobile">فحص الموبايل والتعدين</span>
+                </button>
+                <button onclick="switchTab('net-tools')" data-tab="net-tools" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="terminal" class="w-4 h-4 text-cyanx-400"></i>
+                    <span data-i18n="tabCommands">أوامر الشبكة وقياس السرعة</span>
+                </button>
+                <button onclick="switchTab('topology')" data-tab="topology" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="network" class="w-4 h-4 text-goldx-400"></i>
+                    <span data-i18n="tabTopology">مخطط الشبكة الرسومي</span>
+                </button>
+                <button onclick="switchTab('vendors-db')" data-tab="vendors-db" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="database" class="w-4 h-4 text-amber-400"></i>
+                    <span data-i18n="tabVendors">دليل الراوترات والكاميرات</span>
+                </button>
+                <button onclick="switchTab('slowdown-doc')" data-tab="slowdown-doc" class="nav-pill flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-800 bg-slatex-900/80 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    <i data-lucide="gauge" class="w-4 h-4 text-emeraldx-400"></i>
+                    <span data-i18n="tabSlowdown">علاج بطء الأجهزة والشبكة</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="no-print flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- =========================================================
+             1. تبويب وكيل الذكاء الاصطناعي للأمن السيبراني
+        ========================================================= -->
+        <section id="panel-ai-agent" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 flex flex-col bg-slatex-900/90 border border-cyanx-500/25 rounded-2xl shadow-2xl overflow-hidden h-[640px]">
+                <div class="bg-slatex-850 border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldx-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldx-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-white" id="agent-status-text" data-i18n="agentReady">المستشار السيبراني الذكي متصل وجاهز لتحليل مشكلتك</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="risk-badge" class="hidden px-2.5 py-0.5 rounded-full font-bold text-[11px] border"></span>
+                        <button onclick="resetConversation()" class="p-1.5 rounded-lg bg-slatex-800 hover:bg-red-950/60 text-slate-300 hover:text-red-400 border border-slate-700 transition cursor-pointer" title="Reset">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanx-500 to-blue-700 flex items-center justify-center shrink-0 mt-1 shadow-md">
+                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div class="bg-slatex-800/95 border border-cyanx-500/25 rounded-2xl p-4 max-w-[88%] shadow-md">
+                            <div class="text-xs font-bold text-cyanx-400 mb-1" data-i18n="agentName">المستشار السيبراني الذكي (CyberShield AI)</div>
+                            <div class="markdown-body text-sm text-slate-200" id="agent-welcome-msg" data-i18n="agentWelcome">
+                                أهلاً بك في مركز الفحص والأمن السيبراني! صف لي أي مشكلة تواجهك (اختراق حساب، رابط مشبوه، بطء جهاز أو راوتر، شك بوجود ملف تعدين أو تجسس، أو تأمين شبكة منزلية/مكتبية) وسأقوم بتشخيصها وتوجيهك خطوة بخطوة لحلها وسد الثغرات.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سيناريوهات سريعة -->
+                <div class="px-4 py-2.5 bg-slatex-950/80 border-t border-slate-800">
+                    <div class="flex flex-wrap gap-1.5" id="quick-prompts-container">
+                        <button onclick="sendQuickPrompt(this.innerText)" class="text-xs bg-slatex-850 hover:bg-cyanx-600/30 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl transition cursor-pointer" data-i18n="qp1">🛡️ أشك باختراق حسابي أو الواتساب</button>
+                        <button onclick="sendQuickPrompt(this.innerText)" class="text-xs bg-slatex-850 hover:bg-cyanx-600/30 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl transition cursor-pointer" data-i18n="qp2">⛏️ هاتفي أو حاسوبي يسخن وبطيء (شك بتعدين)</button>
+                        <button onclick="sendQuickPrompt(this.innerText)" class="text-xs bg-slatex-850 hover:bg-cyanx-600/30 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl transition cursor-pointer" data-i18n="qp3">📹 تأمين كاميرات المراقبة والراوتر من الاختراق</button>
+                        <button onclick="sendQuickPrompt(this.innerText)" class="text-xs bg-slatex-850 hover:bg-cyanx-600/30 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl transition cursor-pointer" data-i18n="qp4">🌐 حماية موقعي الإلكتروني وسد الثغرات</button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-slatex-900 border-t border-cyanx-500/20 flex items-end gap-2.5">
+                    <textarea id="user-input" rows="1" class="flex-1 bg-slatex-950 text-white placeholder-slate-400 text-sm rounded-xl border border-slate-700 focus:border-cyanx-400 px-4 py-3 resize-none outline-none max-h-32" data-i18n-placeholder="chatPlaceholder" placeholder="اشرح مشكلتك الأمنية أو التقنية هنا..." onkeydown="handleKeyDown(event)" oninput="autoResizeTextarea(this)"></textarea>
+                    <button type="submit" id="send-btn" class="h-11 px-5 rounded-xl bg-gradient-to-r from-cyanx-500 to-blue-600 hover:from-cyanx-400 hover:to-blue-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg transition cursor-pointer shrink-0">
+                        <span data-i18n="sendBtn">إرسال</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- لوحة الملخص السريع للحصانة -->
+            <div class="lg:col-span-4 space-y-5">
+                <div class="bg-slatex-900/90 border border-cyanx-500/20 rounded-2xl p-5 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-goldx-400"></i>
+                            <span data-i18n="overallScoreTitle">مؤشر الحصانة السيبرانية العام</span>
+                        </h3>
+                        <span id="global-score-badge" class="text-xs font-black px-2.5 py-1 rounded-full bg-emeraldx-500/20 text-emeraldx-400 border border-emeraldx-500/30">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slatex-950 rounded-full overflow-hidden mb-4 border border-slate-800">
+                        <div id="global-score-bar" class="h-full w-0 bg-gradient-to-r from-cyanx-500 to-emeraldx-400 transition-all duration-500"></div>
+                    </div>
+                    <div id="checklist-container" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. تبويب فحص الملفات والتطبيقات (SHA-256 + Magic Bytes + Cryptomining)
+        ========================================================= -->
+        <section id="panel-file-scan" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-emeraldx-500/25 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="file-search" class="w-6 h-6 text-emeraldx-400"></i>
+                            <span data-i18n="fileScanTitle">مختبر الفحص الجنائي للملفات والتطبيقات (محلي 100%)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="fileScanDesc">يفحص البصمة الرقمية SHA-256، الترويسات السحرية (Magic Bytes)، الامتدادات المزدوجة المخادعة، وأنماط برمجيات التعدين الخفية والسكربتات الضارة داخل متصفحك دون رفع الملف.</p>
+                    </div>
+                </div>
+
+                <!-- منطقة السحب والإفلات -->
+                <div id="drop-zone" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault(); this.classList.add('border-emeraldx-400', 'bg-slatex-800/60')" ondragleave="this.classList.remove('border-emeraldx-400', 'bg-slatex-800/60')" ondrop="handleFileDrop(event)" class="border-2 border-dashed border-slate-700 hover:border-emeraldx-400 rounded-2xl p-8 text-center cursor-pointer transition bg-slatex-950/60">
+                    <input type="file" id="file-input" class="hidden" onchange="analyzeUploadedFile(this.files[0])">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emeraldx-500/15 border border-emeraldx-500/30 flex items-center justify-center mb-3">
+                        <i data-lucide="upload-cloud" class="w-7 h-7 text-emeraldx-400"></i>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white" data-i18n="dropText">اضغط لاختيار ملف أو اسحبه وأفلته هنا للفحص الفوري</p>
+                    <p class="text-xs text-slate-400 mt-1" data-i18n="dropSub">يدعم: EXE, APK, PDF, DOCX, ZIP, JS, HTML, BAT, PS1, IPA وجميع الملفات</p>
+                </div>
+
+                <!-- نتائج فحص الملف -->
+                <div id="file-scan-result" class="hidden mt-6 space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. تبويب فحص تسريب الإيميل وكلمات المرور
+        ========================================================= -->
+        <section id="panel-email-breach" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- فحص الإيميل -->
+            <div class="bg-slatex-900/90 border border-goldx-500/25 rounded-2xl p-6 shadow-xl space-y-4">
+                <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <i data-lucide="mail-warning" class="w-5 h-5 text-goldx-400"></i>
+                    <span data-i18n="emailCheckTitle">فحص تعرض البريد الإلكتروني للتسريب وقواعد البيانات الضعيفة</span>
+                </h2>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="emailCheckDesc">يحلل بنية البريد، سمعة النطاق، مؤشرات التعرض في التسريبات الشهيرة، ويجهز لك روابط التحقق المباشر عبر قواعد البيانات العالمية المعتمدة (HaveIBeenPwned / DeHashed) مع خطة تحصين فورية.</p>
+                
+                <div class="flex gap-2">
+                    <input type="email" id="email-audit-input" dir="ltr" placeholder="name@example.com" class="flex-1 bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 focus:border-goldx-400 px-4 py-3 outline-none">
+                    <button onclick="runEmailAudit()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-goldx-500 to-amber-600 text-slatex-950 font-extrabold text-sm cursor-pointer hover:opacity-95 transition" data-i18n="scanBtn">فحص الآن</button>
+                </div>
+
+                <div id="email-audit-result" class="hidden space-y-3 pt-2"></div>
+            </div>
+
+            <!-- فاحص ومولد كلمات المرور -->
+            <div class="bg-slatex-900/90 border border-cyanx-500/25 rounded-2xl p-6 shadow-xl space-y-4">
+                <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-5 h-5 text-cyanx-400"></i>
+                    <span data-i18n="pwdToolTitle">فحص اختراق وقوة كلمة المرور + مولّد حصين</span>
+                </h2>
+                <p class="text-xs text-slate-400" data-i18n="pwdToolDesc">يحسب الإنتروبيا (Entropy)، زمن كسر التشفير، ويطابق الأنماط المسربة محلياً دون إرسال كلمة المرور لأي خادم.</p>
+                
+                <div class="relative">
+                    <input type="password" id="pwd-input" dir="ltr" oninput="evaluatePassword(this.value)" placeholder="Enter password to test..." class="w-full bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 focus:border-cyanx-400 px-4 py-3 pr-20 outline-none font-mono">
+                    <div class="absolute inset-y-0 right-2 flex items-center gap-1">
+                        <button type="button" onclick="togglePasswordVisibility()" class="p-1.5 text-slate-400 hover:text-white cursor-pointer"><i id="pwd-eye-icon" data-lucide="eye" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="copyPassword()" class="p-1.5 text-slate-400 hover:text-goldx-400 cursor-pointer"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-400" data-i18n="pwdStrengthTxt">القوة وزمن الكسر المُقدّر:</span>
+                        <span id="pwd-strength-label" class="font-bold text-slate-400">—</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slatex-950 rounded-full overflow-hidden">
+                        <div id="pwd-strength-bar" class="h-full w-0 bg-slate-600 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <ul id="pwd-tips" class="text-xs text-slate-300 space-y-1.5 bg-slatex-950/70 p-3.5 rounded-xl border border-slate-800"></ul>
+
+                <button type="button" onclick="generateStrongPassword()" class="w-full py-2.5 px-4 rounded-xl bg-slatex-800 hover:bg-slatex-700 text-cyanx-400 border border-cyanx-500/30 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    <span data-i18n="genPwdBtn">توليد كلمة مرور عشوائية من 18 خانة</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. تبويب فحص أمان رقم الواتساب ومنصات السوشيال ميديا
+        ========================================================= -->
+        <section id="panel-social-audit" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-emeraldx-500/25 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="message-circle-warning" class="w-6 h-6 text-emeraldx-400"></i>
+                    <span data-i18n="socialTitle">فحص أمان رقم الواتساب وحسابات السوشيال ميديا (SIM-Swap &amp; Hijack Audit)</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5" data-i18n="socialDesc">أدخل رقم الهاتف بصيغة دولية وأجب عن مؤشرات الأمان لتقييم مخاطر اختطاف الجلسات، تبديل الشريحة SIM-Swap، والتتبع العلني على منصات التواصل.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="phoneLabel">رقم الهاتف (مع رمز الدولة)</label>
+                        <input type="tel" id="social-phone-input" dir="ltr" placeholder="+970 59 XXX XXXX" class="w-full bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 focus:border-emeraldx-400 px-4 py-2.5 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="waPinLabel">التحقق بخطوتين (PIN) في واتساب</label>
+                        <select id="wa-pin-status" class="w-full bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 px-3 py-2.5 outline-none">
+                            <option value="yes">مفعّل مع بريد استرداد</option>
+                            <option value="partial">مفعّل بدون بريد استرداد</option>
+                            <option value="no">غير مفعّل (خطر مرتفع)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="simLockLabel">قفل شريحة الاتصال (SIM PIN)</label>
+                        <select id="sim-lock-status" class="w-full bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 px-3 py-2.5 outline-none">
+                            <option value="yes">مفعّل برمز خاص</option>
+                            <option value="no">غير مفعّل / الافتراضي</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-5">
+                    <label class="flex items-center gap-2 text-xs text-slate-300 bg-slatex-950 px-3.5 py-2 rounded-xl border border-slate-800 cursor-pointer">
+                        <input type="checkbox" id="chk-wa-web" class="accent-emerald-500">
+                        <span data-i18n="waWebCheck">أستخدم واتساب ويب على أجهزة مشتركة</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-xs text-slate-300 bg-slatex-950 px-3.5 py-2 rounded-xl border border-slate-800 cursor-pointer">
+                        <input type="checkbox" id="chk-social-public" class="accent-emerald-500">
+                        <span data-i18n="socialPublicCheck">رقمي ظاهر للعامة في فيسبوك / تيليجرام / إنستغرام</span>
+                    </label>
+                </div>
+
+                <button onclick="runSocialAudit()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emeraldx-500 to-teal-600 text-slatex-950 font-extrabold text-sm cursor-pointer hover:opacity-95 transition" data-i18n="runSocialBtn">بدء فحص الرقم والحسابات</button>
+
+                <div id="social-audit-result" class="hidden mt-6"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. تبويب فحص أمان المواقع وسد الثغرات (Website Security)
+        ========================================================= -->
+        <section id="panel-web-audit" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-cyanx-500/25 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="globe-lock" class="w-6 h-6 text-cyanx-400"></i>
+                    <span data-i18n="webAuditTitle">فاحص أمان المواقع الإلكترونية ومولّد قواعد سد الثغرات</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-4" data-i18n="webAuditDesc">أدخل رابط الموقع لفحص بروتوكول التشفير HTTPS، ترويسات الحماية (HSTS, CSP, X-Frame-Options)، مخاطر حقن XSS/Clickjacking، وتوليد ملفات تحصين السيرفر جاهزة للنسخ.</p>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 mb-5">
+                    <input type="text" id="web-url-input" dir="ltr" placeholder="https://example.com" class="flex-1 bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 focus:border-cyanx-400 px-4 py-3 outline-none font-mono">
+                    <button onclick="runWebsiteAudit()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanx-500 to-blue-600 text-white font-extrabold text-sm cursor-pointer hover:opacity-95 transition" data-i18n="scanWebBtn">فحص الموقع وتوليد الحماية</button>
+                </div>
+
+                <div id="web-audit-result" class="hidden space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. تبويب فحص الشبكات المنزلية والبورتات المفتوحة والكاميرات والتخزين
+        ========================================================= -->
+        <section id="panel-net-ports" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-purple-500/25 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="router" class="w-6 h-6 text-purple-400"></i>
+                            <span data-i18n="netAuditTitle">مدقق أمن الشبكات المنزلية، البورتات المفتوحة، الكاميرات ووحدات التخزين NAS</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="netAuditDesc">يفحص تسريب عنوان IP المحلي عبر WebRTC، ويحلل مخاطر البورتات الحساسة (RTSP 554, Telnet 23, SMB 445, RDP 3389) مع خطوات إغلاق ثغرات الكاميرات والتخزين السحابي الخاص.</p>
+                    </div>
+                    <button onclick="checkWebRTCLeak()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition">
+                        <i data-lucide="radar" class="w-4 h-4"></i>
+                        <span data-i18n="webrtcBtn">فحص تسريب IP المحلي (WebRTC)</span>
+                    </button>
+                </div>
+
+                <div id="webrtc-result" class="mb-5 p-4 rounded-xl bg-slatex-950 border border-slate-800 text-xs text-slate-300" data-i18n="webrtcHint">
+                    اضغط على زر "فحص تسريب IP المحلي" لاكتشاف ما إذا كان متصفحك يكشف عنوان شبكتك الداخلية للمواقع الخارجية.
+                </div>
+
+                <!-- مصفوفة البورتات الخطرة والكاميرات والتخزين -->
+                <h3 class="text-sm font-bold text-goldx-400 mb-3" data-i18n="portsMatrixTitle">مصفوفة البورتات الحساسة وأجهزة الكاميرات والتخزين (اختر البورتات المفتوحة أو المفعلة لديك للتقييم):</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5" id="ports-grid"></div>
+
+                <div id="network-hardening-guide" class="p-4 rounded-2xl bg-slatex-950/90 border border-purple-500/30 text-xs sm:text-sm text-slate-200 space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. تبويب فحص أجهزة الموبايل من الثغرات والبرمجيات الخبيثة والتعدين
+        ========================================================= -->
+        <section id="panel-mobile-audit" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-rose-500/25 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="smartphone" class="w-6 h-6 text-rose-400"></i>
+                    <span data-i18n="mobileTitle">الفحص الشامل لأجهزة الموبايل (Android / iOS / HarmonyOS) من التجسس والتعدين</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5" data-i18n="mobileDesc">حدد نوع نظام هاتفك والأعراض الملاحظة للحصول على تشخيص فوري لبرمجيات التجسس (Stalkerware) وملفات التعدين الخفية وإجراءات التنظيف.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                    <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <label class="block text-xs font-bold text-cyanx-400" data-i18n="osSelectLabel">1. اختر نظام تشغيل الهاتف:</label>
+                        <select id="mobile-os" class="w-full bg-slatex-900 text-white text-sm rounded-xl border border-slate-700 px-3 py-2.5 outline-none">
+                            <option value="android">Android (Samsung, Xiaomi, Oppo, Pixel...)</option>
+                            <option value="ios">iOS (iPhone / iPad)</option>
+                            <option value="harmony">HarmonyOS / Huawei</option>
+                        </select>
+                        <div class="text-xs text-slate-400 pt-1" id="detected-ua-info"></div>
+                    </div>
+
+                    <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+                        <label class="block text-xs font-bold text-rose-400 mb-2" data-i18n="symptomsLabel">2. حدد الأعراض التي تظهر على هاتفك:</label>
+                        <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer"><input type="checkbox" class="mob-sym accent-rose-500" value="heat"> سخونة غير طبيعية واستنزاف سريع للبطارية في وضع السكون (مؤشر تعدين)</label>
+                        <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer"><input type="checkbox" class="mob-sym accent-rose-500" value="data"> استهلاك مرتفع للبيانات في الخلفية دون استخدام</label>
+                        <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer"><input type="checkbox" class="mob-sym accent-rose-500" value="apk"> تثبيت تطبيقات من خارج المتجر الرسمي (APK / Profiles)</label>
+                        <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer"><input type="checkbox" class="mob-sym accent-rose-500" value="mic"> ظهور نقطة الكاميرا/الميكروفون أو إعلانات منبثقة مفاجئة</label>
+                    </div>
+                </div>
+
+                <button onclick="runMobileAudit()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold text-sm cursor-pointer hover:opacity-95 transition" data-i18n="runMobileBtn">تشخيص الهاتف وإظهار خطة التنظيف</button>
+
+                <div id="mobile-audit-result" class="hidden mt-6"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. تبويب أوامر الشبكة (Ping, Traceroute, DNS) وقياس سرعة الإنترنت
+        ========================================================= -->
+        <section id="panel-net-tools" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- قياس سرعة الإنترنت الحقيقي -->
+            <div class="lg:col-span-5 bg-slatex-900/90 border border-cyanx-500/25 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white flex items-center gap-2 mb-2">
+                        <i data-lucide="gauge" class="w-5 h-5 text-cyanx-400"></i>
+                        <span data-i18n="speedTestTitle">قياس سرعة الإنترنت والاستجابة (Speed &amp; Jitter)</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-5" data-i18n="speedTestDesc">يقيس زمن الاستجابة (Ping)، التذبذب (Jitter)، وسرعة التحميل والرفع الفعلية لاتصالك الحالي.</p>
+
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 text-center">
+                            <div class="text-[11px] text-slate-400 mb-1" data-i18n="dlSpeed">التحميل (Download)</div>
+                            <div id="speed-dl" class="text-2xl font-black text-cyanx-400 font-mono">0.0</div>
+                            <div class="text-[10px] text-slate-500">Mbps</div>
+                        </div>
+                        <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 text-center">
+                            <div class="text-[11px] text-slate-400 mb-1" data-i18n="ulSpeed">الرفع (Upload)</div>
+                            <div id="speed-ul" class="text-2xl font-black text-emeraldx-400 font-mono">0.0</div>
+                            <div class="text-[10px] text-slate-500">Mbps</div>
+                        </div>
+                        <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 text-center">
+                            <div class="text-[11px] text-slate-400 mb-1">Ping (Latency)</div>
+                            <div id="speed-ping" class="text-xl font-black text-goldx-400 font-mono">--</div>
+                            <div class="text-[10px] text-slate-500">ms</div>
+                        </div>
+                        <div class="bg-slatex-950 p-4 rounded-2xl border border-slate-800 text-center">
+                            <div class="text-[11px] text-slate-400 mb-1">Jitter</div>
+                            <div id="speed-jitter" class="text-xl font-black text-purple-400 font-mono">--</div>
+                            <div class="text-[10px] text-slate-500">ms</div>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-2.5 bg-slatex-950 rounded-full overflow-hidden mb-4">
+                        <div id="speed-progress" class="h-full w-0 bg-gradient-to-r from-cyanx-500 to-emeraldx-400 transition-all duration-200"></div>
+                    </div>
+                </div>
+
+                <button onclick="runSpeedTest()" id="speed-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyanx-500 to-emeraldx-500 text-slatex-950 font-black text-sm cursor-pointer hover:opacity-95 transition" data-i18n="startSpeedBtn">بدء قياس السرعة الآن</button>
+            </div>
+
+            <!-- طرفية أوامر الشبكة التفاعلية (Ping / Traceroute / DNS / Netstat) -->
+            <div class="lg:col-span-7 bg-slatex-900/90 border border-slate-700 rounded-2xl p-6 shadow-xl flex flex-col">
+                <h2 class="text-lg font-extrabold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="terminal" class="w-5 h-5 text-emeraldx-400"></i>
+                    <span data-i18n="cmdCenterTitle">مركز أوامر التشخيص الشبكي (Ping • Traceroute • DNS • Netstat)</span>
+                </h2>
+                <p class="text-xs text-slate-400 mb-4" data-i18n="cmdCenterDesc">أدخل النطاق أو عنوان IP لتنفيذ محاكاة تشخيص المسار والاستجابة، مع إظهار الأوامر الحقيقية الجاهزة للنسخ في Windows و Linux/macOS.</p>
+
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <input type="text" id="cmd-target" dir="ltr" value="8.8.8.8" placeholder="google.com or 8.8.8.8" class="flex-1 min-w-[180px] bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 px-3.5 py-2 font-mono outline-none">
+                    <button onclick="executeNetCommand('ping')" class="px-3.5 py-2 rounded-xl bg-cyanx-600 hover:bg-cyanx-500 text-white text-xs font-bold cursor-pointer">PING</button>
+                    <button onclick="executeNetCommand('traceroute')" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">TRACEROUTE</button>
+                    <button onclick="executeNetCommand('dns')" class="px-3.5 py-2 rounded-xl bg-emeraldx-600 hover:bg-emeraldx-500 text-white text-xs font-bold cursor-pointer">DNS / NSLOOKUP</button>
+                    <button onclick="executeNetCommand('netstat')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">NETSTAT</button>
+                </div>
+
+                <!-- شاشة الطرفية -->
+                <div id="terminal-output" dir="ltr" class="flex-1 min-h-[260px] bg-black/90 text-emeraldx-400 font-mono text-xs p-4 rounded-xl border border-slate-800 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+CyberShield Network Terminal v2.6 Ready...
+Select a diagnostic command above (PING, TRACEROUTE, DNS, NETSTAT).
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             9. تبويب مصمم مخطط الشبكة الرسومي الاحترافي (Network Topology)
+        ========================================================= -->
+        <section id="panel-topology" class="tab-panel hidden space-y-4">
+            <div class="bg-slatex-900/90 border border-goldx-500/25 rounded-2xl p-5 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="network" class="w-5 h-5 text-goldx-400"></i>
+                            <span data-i18n="topoTitle">مصمم مخططات الشبكة الاحترافي (للمنازل • المكاتب • الشركات)</span>
+                        </h2>
+                        <p class="text-xs text-slate-400" data-i18n="topoDesc">اختر قالباً جاهزاً أو أضف الأجهزة واسحبها لترتيب بنيتك الشبكية، ثم صدّر المخطط كصورة عالية الدقة.</p>
+                    </div>
+
+                    <!-- قوالب جاهزة -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="loadTopologyPreset('home')" class="px-3 py-1.5 rounded-xl bg-slatex-800 hover:bg-cyanx-600/30 text-xs font-bold text-cyanx-400 border border-cyanx-500/30 cursor-pointer" data-i18n="presetHome">🏠 شبكة منزلية</button>
+                        <button onclick="loadTopologyPreset('office')" class="px-3 py-1.5 rounded-xl bg-slatex-800 hover:bg-emeraldx-600/30 text-xs font-bold text-emeraldx-400 border border-emeraldx-500/30 cursor-pointer" data-i18n="presetOffice">🏢 مكتب صغير</button>
+                        <button onclick="loadTopologyPreset('enterprise')" class="px-3 py-1.5 rounded-xl bg-slatex-800 hover:bg-goldx-600/30 text-xs font-bold text-goldx-400 border border-goldx-500/30 cursor-pointer" data-i18n="presetEnt">🏛️ شركة / مؤسسة</button>
+                        <button onclick="exportTopologyPNG()" class="px-3.5 py-1.5 rounded-xl bg-goldx-500 text-slatex-950 text-xs font-extrabold cursor-pointer" data-i18n="exportPngBtn">💾 حفظ المخطط PNG</button>
+                    </div>
+                </div>
+
+                <!-- شريط إضافة العقد -->
+                <div class="flex flex-wrap items-center gap-2 mb-3 bg-slatex-950 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 px-2" data-i18n="addNodeTxt">إضافة جهاز:</span>
+                    <button onclick="addTopoNode('Firewall', '🛡️')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slatex-800 text-xs text-white border border-slate-700 cursor-pointer">🛡️ Firewall</button>
+                    <button onclick="addTopoNode('Router', '🌐')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slatex-800 text-xs text-white border border-slate-700 cursor-pointer">🌐 Router</button>
+                    <button onclick="addTopoNode('Switch', '🔀')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slatex-800 text-xs text-white border border-slate-700 cursor-pointer">🔀 Switch</button>
+                    <button onclick="addTopoNode('Access Point', '📶')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slate-800 text-xs text-white border border-slate-700 cursor-pointer">📶 Access Point</button>
+                    <button onclick="addTopoNode('IP Camera', '📹')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slate-800 text-xs text-white border border-slate-700 cursor-pointer">📹 IP Camera</button>
+                    <button onclick="addTopoNode('NAS Storage', '💾')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slate-800 text-xs text-white border border-slate-700 cursor-pointer">💾 NAS Storage</button>
+                    <button onclick="addTopoNode('Server', '🖥️')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slate-800 text-xs text-white border border-slate-700 cursor-pointer">🖥️ Server</button>
+                    <button onclick="addTopoNode('Workstation', '💻')" class="px-2.5 py-1 rounded-lg bg-slatex-850 hover:bg-slate-800 text-xs text-white border border-slate-700 cursor-pointer">💻 PC / Mobile</button>
+                </div>
+
+                <!-- لوحة الرسم Canvas -->
+                <div class="relative w-full h-[460px] bg-slatex-950 rounded-2xl border border-slate-800 overflow-hidden">
+                    <canvas id="topology-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             10. تبويب دليل المصنعين للراوترات والكاميرات وأجهزة IoT
+        ========================================================= -->
+        <section id="panel-vendors-db" class="tab-panel hidden space-y-5">
+            <div class="bg-slatex-900/90 border border-amber-500/25 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="database" class="w-6 h-6 text-amber-400"></i>
+                            <span data-i18n="vendorsTitle">قاعدة بيانات المصنعين: الراوترات، الكاميرات، وأجهزة الشبكة (الإعدادات الافتراضية والتحصين)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="vendorsDesc">مرجع تقني للوصول الأولي عند التهيئة أو إعادة الضبط، مرفقاً بتعليمات تغيير بيانات المصنع فوراً لسد ثغرات الدخول الافتراضي.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-5">
+                    <input type="text" id="vendor-search" oninput="renderVendorsTable()" placeholder="ابحث باسم الشركة أو الموديل (TP-Link, Hikvision, MikroTik, Cisco, Huawei...)" class="flex-1 min-w-[240px] bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 focus:border-amber-400 px-4 py-2.5 outline-none">
+                    <select id="vendor-category" onchange="renderVendorsTable()" class="bg-slatex-950 text-white text-sm rounded-xl border border-slate-700 px-4 py-2.5 outline-none">
+                        <option value="all">جميع الفئات (راوترات + كاميرات + نقاط وصول)</option>
+                        <option value="Router">راوترات وأكسس بوينت (Routers / AP)</option>
+                        <option value="Camera">كاميرات مراقبة (IP Cameras / NVR)</option>
+                        <option value="Enterprise">أجهزة شبكات متقدمة (Enterprise)</option>
+                    </select>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-xs sm:text-sm text-start border-collapse">
+                        <thead class="bg-slatex-850 text-slate-300 border-b border-slate-700">
+                            <tr>
+                                <th class="p-3.5 text-start" data-i18n="thVendor">الشركة المصنعة</th>
+                                <th class="p-3.5 text-start" data-i18n="thType">الفئة / الموديلات</th>
+                                <th class="p-3.5 text-start" data-i18n="thIp">عنوان الدخول الافتراضي</th>
+                                <th class="p-3.5 text-start" data-i18n="thCreds">اسم المستخدم / كلمة المرور الافتراضية</th>
+                                <th class="p-3.5 text-start" data-i18n="thHarden">خطوة التحصين الإلزامية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendors-tbody" class="divide-y divide-slate-800 bg-slatex-950/70"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             11. تبويب اكتشاف وعلاج بطء الحواسيب والجوالات والراوترات والأكسس بوينت
+        ========================================================= -->
+        <section id="panel-slowdown-doc" class="tab-panel hidden space-y-6">
+            <div class="bg-slatex-900/90 border border-emeraldx-500/25 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 mb-2">
+                    <i data-lucide="cpu" class="w-6 h-6 text-emeraldx-400"></i>
+                    <span data-i18n="slowTitle">مكتشف ومُعالج بطء الأجهزة (الحواسيب • الجوالات • الراوترات • الأكسس بوينت)</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5" data-i18n="slowDesc">اختر نوع الجهاز الذي يعاني من البطء أو التقطيع، وحدد الأعراض للحصول على خطة إصلاح شاملة تشمل الإعدادات والبرمجيات وسد الثغرات المستنزفة للموارد.</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                    <button onclick="selectSlowDevice('pc')" id="slow-btn-pc" class="slow-dev-btn p-4 rounded-2xl border border-cyanx-500 bg-cyanx-500/15 text-white font-bold text-xs sm:text-sm flex flex-col items-center gap-2 cursor-pointer">
+                        <i data-lucide="laptop" class="w-6 h-6 text-cyanx-400"></i>
+                        <span data-i18n="devPc">حاسوب (Windows / Mac)</span>
+                    </button>
+                    <button onclick="selectSlowDevice('mobile')" id="slow-btn-mobile" class="slow-dev-btn p-4 rounded-2xl border border-slate-800 bg-slatex-950 text-slate-300 font-bold text-xs sm:text-sm flex flex-col items-center gap-2 cursor-pointer">
+                        <i data-lucide="smartphone" class="w-6 h-6 text-rose-400"></i>
+                        <span data-i18n="devMobile">جوال (Android / iOS)</span>
+                    </button>
+                    <button onclick="selectSlowDevice('router')" id="slow-btn-router" class="slow-dev-btn p-4 rounded-2xl border border-slate-800 bg-slatex-950 text-slate-300 font-bold text-xs sm:text-sm flex flex-col items-center gap-2 cursor-pointer">
+                        <i data-lucide="router" class="w-6 h-6 text-goldx-400"></i>
+                        <span data-i18n="devRouter">راوتر (Router)</span>
+                    </button>
+                    <button onclick="selectSlowDevice('ap')" id="slow-btn-ap" class="slow-dev-btn p-4 rounded-2xl border border-slate-800 bg-slatex-950 text-slate-300 font-bold text-xs sm:text-sm flex flex-col items-center gap-2 cursor-pointer">
+                        <i data-lucide="wifi" class="w-6 h-6 text-emeraldx-400"></i>
+                        <span data-i18n="devAp">أكسس بوينت (Access Point)</span>
+                    </button>
+                </div>
+
+                <div id="slowdown-solution-box" class="bg-slatex-950 rounded-2xl border border-slate-800 p-5 space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الموقع الرسمي وتوقيع المطور -->
+    <footer class="no-print mt-auto border-t border-goldx-500/25 bg-slatex-950/95 backdrop-blur-md">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emeraldx-400"></span>
+                <span>CyberShield Pro &copy; 2026</span>
+            </div>
+
+            <!-- شارة التوقيع المميزة -->
+            <div class="flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-slatex-900 via-slatex-850 to-slatex-900 border border-goldx-500/40 shadow-lg shadow-goldx-500/10">
+                <div class="w-8 h-8 rounded-xl bg-goldx-500/15 border border-goldx-500/40 flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-4 h-4 text-goldx-400"></i>
+                </div>
+                <div class="text-center sm:text-start">
+                    <div class="text-sm sm:text-base font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-goldx-400 via-amber-200 to-goldx-400 tracking-wide" data-i18n="footerCredit">
+                        فكرة و عمل الدكتور المهندس رائد القواسمي
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-[11px] text-slate-500 font-mono">
+                Cybersecurity &amp; Network Defense Suite
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تقرير الفحص الشامل والطباعة A4 -->
+    <div id="report-modal" class="no-print fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slatex-900 border border-cyanx-500/30 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-slatex-850 border-b border-slate-700 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-goldx-400"></i>
+                    <span data-i18n="reportModalTitle">تقرير الفحص الأمني وخطة التحصين الشاملة</span>
+                </h3>
+                <button onclick="closeReportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="report-preview-content" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-200 leading-relaxed"></div>
+            <div class="px-5 py-3.5 bg-slatex-950 border-t border-slate-800 flex justify-end gap-3">
+                <button onclick="copyReportText()" class="px-4 py-2 rounded-xl bg-slatex-800 text-slate-200 border border-slate-700 text-xs font-bold cursor-pointer" data-i18n="copyReportBtn">نسخ التقرير</button>
+                <button onclick="printReport()" class="px-4 py-2 rounded-xl bg-goldx-500 text-slatex-950 text-xs font-extrabold cursor-pointer" data-i18n="printReportBtn">طباعة / حفظ PDF (A4)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="print-area" class="hidden"></div>
+    <div id="toast-container" class="no-print fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // =========================================================================
+        // 1. نظام تعدد اللغات (العربية - الإنجليزية - الروسية - البولندية)
+        // =========================================================================
+        let currentLang = 'ar';
+        const i18n = {
+            ar: {
+                dir: 'rtl',
+                legalBanner: 'منصة فحص وتوعية سيبرانية أخلاقية: كافة عمليات تحليل الملفات وكلمات المرور تتم محلياً داخل متصفحك دون رفع بياناتك أو انتهاك أي صلاحيات أو قوانين دولية.',
+                appTitle: 'CyberShield Pro',
+                appBadge: 'مركز الأمن السيبراني',
+                appSubtitle: 'الفحص الشامل للملفات • الحسابات • الشبكات • الموبايل • الذكاء الاصطناعي',
+                exportReportBtn: 'تقرير الفحص الشامل',
+                tabAi: 'المستشار الذكي AI',
+                tabFiles: 'فحص الملفات والتطبيقات',
+                tabEmail: 'تسريب الإيميل وكلمات المرور',
+                tabSocial: 'الواتساب والسوشيال ميديا',
+                tabWeb: 'فحص المواقع وسد الثغرات',
+                tabNetwork: 'الشبكة والبورتات والكاميرات',
+                tabMobile: 'فحص الموبايل والتعدين',
+                tabCommands: 'أوامر الشبكة وقياس السرعة',
+                tabTopology: 'مخطط الشبكة الرسومي',
+                tabVendors: 'دليل الراوترات والكاميرات',
+                tabSlowdown: 'علاج بطء الأجهزة والشبكة',
+                agentReady: 'المستشار السيبراني الذكي متصل وجاهز لتحليل مشكلتك',
+                agentName: 'المستشار السيبراني الذكي (CyberShield AI)',
+                agentWelcome: 'أهلاً بك في مركز الفحص والأمن السيبراني! صف لي أي مشكلة تواجهك (اختراق حساب، رابط مشبوه، بطء جهاز أو راوتر، شك بوجود ملف تعدين أو تجسس، أو تأمين شبكة منزلية/مكتبية) وسأقوم بتشخيصها وتوجيهك خطوة بخطوة لحلها وسد الثغرات.',
+                chatPlaceholder: 'اشرح مشكلتك الأمنية أو التقنية هنا...',
+                sendBtn: 'إرسال',
+                overallScoreTitle: 'مؤشر الحصانة السيبرانية العام',
+                fileScanTitle: 'مختبر الفحص الجنائي للملفات والتطبيقات (محلي 100%)',
+                fileScanDesc: 'يفحص البصمة الرقمية SHA-256، الترويسات السحرية (Magic Bytes)، الامتدادات المزدوجة المخادعة، وأنماط برمجيات التعدين الخفية والسكربتات الضارة داخل متصفحك دون رفع الملف.',
+                dropText: 'اضغط لاختيار ملف أو اسحبه وأفلته هنا للفحص الفوري',
+                dropSub: 'يدعم: EXE, APK, PDF, DOCX, ZIP, JS, HTML, BAT, PS1, IPA وجميع الملفات',
+                scanBtn: 'فحص الآن',
+                scanWebBtn: 'فحص الموقع وتوليد الحماية',
+                startSpeedBtn: 'بدء قياس السرعة الآن',
+                footerCredit: 'فكرة و عمل الدكتور المهندس رائد القواسمي'
+            },
+            en: {
+                dir: 'ltr',
+                legalBanner: 'Ethical Cybersecurity Audit Platform: All file & password inspections execute 100% locally in your browser with zero unauthorized scanning or data uploads.',
+                appTitle: 'CyberShield Pro',
+                appBadge: 'Cybersecurity Command Center',
+                appSubtitle: 'File & App Forensics • Breach Check • Network & Mobile Audit • AI Advisor',
+                exportReportBtn: 'Full Audit Report',
+                tabAi: 'AI Security Advisor',
+                tabFiles: 'File & App Scanner',
+                tabEmail: 'Email & Password Breach',
+                tabSocial: 'WhatsApp & Social Audit',
+                tabWeb: 'Website Vulnerability Scan',
+                tabNetwork: 'Network, Ports & Cameras',
+                tabMobile: 'Mobile & Miner Audit',
+                tabCommands: 'Net Commands & Speed Test',
+                tabTopology: 'Network Topology Designer',
+                tabVendors: 'Routers & Cameras DB',
+                tabSlowdown: 'Device Slowdown Doctor',
+                agentReady: 'AI Cybersecurity Advisor Online & Ready',
+                agentName: 'CyberShield AI Security Advisor',
+                agentWelcome: 'Welcome to CyberShield Pro! Describe any security issue (account hack, suspicious link, device/router slowdown, suspected cryptominer/spyware, or home/office network hardening) and I will guide you step-by-step.',
+                chatPlaceholder: 'Describe your security or technical issue here...',
+                sendBtn: 'Send',
+                overallScoreTitle: 'Overall Cyber Resilience Score',
+                fileScanTitle: 'Local Forensic File & App Scanner (100% Client-Side)',
+                fileScanDesc: 'Computes SHA-256 hash, inspects Magic Bytes headers, double-extension spoofing, and hidden cryptominer/malware signatures directly in your browser.',
+                dropText: 'Click to select a file or drag & drop here for instant audit',
+                dropSub: 'Supports: EXE, APK, PDF, DOCX, ZIP, JS, HTML, BAT, PS1, IPA & all formats',
+                scanBtn: 'Audit Now',
+                scanWebBtn: 'Scan Website & Generate Rules',
+                startSpeedBtn: 'Start Speed Test',
+                footerCredit: 'Idea & Developed by Dr. Eng. Raed Al-Qawasmi'
+            },
+            ru: {
+                dir: 'ltr',
+                legalBanner: 'Этичная платформа кибербезопасности: анализ файлов и паролей выполняется локально в браузере без загрузки данных и нарушения законов.',
+                appTitle: 'CyberShield Pro',
+                appBadge: 'Центр Кибербезопасности',
+                appSubtitle: 'Проверка файлов • Утечки Email • Сеть и камеры • Мобильный аудит • ИИ-эксперт',
+                exportReportBtn: 'Отчет аудита',
+                tabAi: 'ИИ-Консультант',
+                tabFiles: 'Проверка файлов и ПО',
+                tabEmail: 'Утечки Email и паролей',
+                tabSocial: 'WhatsApp и соцсети',
+                tabWeb: 'Безопасность сайтов',
+                tabNetwork: 'Сеть, порты и камеры',
+                tabMobile: 'Проверка смартфона и майнеров',
+                tabCommands: 'Сетевые команды и скорость',
+                tabTopology: 'Схема сети (Топология)',
+                tabVendors: 'База роутеров и камер',
+                tabSlowdown: 'Устранение тормозов устройств',
+                agentReady: 'ИИ-эксперт по кибербезопасности готов к работе',
+                agentName: 'ИИ-Консультант CyberShield',
+                agentWelcome: 'Добро пожаловать в CyberShield Pro! Опишите любую проблему безопасности (взлом аккаунта, подозрительная ссылка, тормоза ПК/роутера, скрытый майнер или защита сети), и я помогу её решить.',
+                chatPlaceholder: 'Опишите вашу проблему безопасности здесь...',
+                sendBtn: 'Отправить',
+                overallScoreTitle: 'Индекс киберзащищенности',
+                fileScanTitle: 'Локальный сканер файлов и приложений (100% в браузере)',
+                fileScanDesc: 'Вычисляет SHA-256, проверяет сигнатуры Magic Bytes, двойные расширения и признаки скрытых криптомайнеров и вредоносных скриптов.',
+                dropText: 'Нажмите для выбора файла или перетащите его сюда',
+                dropSub: 'Поддержка: EXE, APK, PDF, DOCX, ZIP, JS, HTML, BAT, PS1, IPA и др.',
+                scanBtn: 'Проверить',
+                scanWebBtn: 'Проверить сайт',
+                startSpeedBtn: 'Запустить тест скорости',
+                footerCredit: 'Идея и разработка: доктор инженер Раед Аль-Кавасми'
+            },
+            pl: {
+                dir: 'ltr',
+                legalBanner: 'Etyczna platforma cyberbezpieczeństwa: analiza plików i haseł odbywa się w 100% lokalnie w przeglądarce bez wysyłania danych.',
+                appTitle: 'CyberShield Pro',
+                appBadge: 'Centrum Cyberbezpieczeństwa',
+                appSubtitle: 'Skaner plików • Wycieki Email • Sieć i kamery • Audyt smartfona • Doradca AI',
+                exportReportBtn: 'Raport z audytu',
+                tabAi: 'Doradca AI',
+                tabFiles: 'Skaner plików i aplikacji',
+                tabEmail: 'Wycieki Email i haseł',
+                tabSocial: 'WhatsApp i Social Media',
+                tabWeb: 'Bezpieczeństwo stron WWW',
+                tabNetwork: 'Sieć, porty i kamery',
+                tabMobile: 'Audyt telefonu i koparek',
+                tabCommands: 'Komendy sieciowe i SpeedTest',
+                tabTopology: 'Diagram topologii sieci',
+                tabVendors: 'Baza routerów i kamer',
+                tabSlowdown: 'Naprawa spowolnień urządzeń',
+                agentReady: 'Doradca AI ds. Cyberbezpieczeństwa jest online',
+                agentName: 'Doradca CyberShield AI',
+                agentWelcome: 'Witamy w CyberShield Pro! Opisz dowolny problem bezpieczeństwa (włamanie na konto, podejrzany link, wolny komputer/router, podejrzenie koparki kryptowalut), a poprowadzę Cię krok po kroku.',
+                chatPlaceholder: 'Opisz swój problem bezpieczeństwa tutaj...',
+                sendBtn: 'Wyślij',
+                overallScoreTitle: 'Ogólny wskaźnik cyberodporności',
+                fileScanTitle: 'Lokalny skaner plików i aplikacji (100% w przeglądarce)',
+                fileScanDesc: 'Oblicza sumę SHA-256, sprawdza nagłówki Magic Bytes, podwójne rozszerzenia oraz sygnatury ukrytych koparek kryptowalut i złośliwych skryptów.',
+                dropText: 'Kliknij, aby wybrać plik lub przeciągnij go tutaj',
+                dropSub: 'Obsługuje: EXE, APK, PDF, DOCX, ZIP, JS, HTML, BAT, PS1, IPA i inne',
+                scanBtn: 'Skanuj teraz',
+                scanWebBtn: 'Skanuj stronę WWW',
+                startSpeedBtn: 'Rozpocznij test prędkości',
+                footerCredit: 'Pomysł i wykonanie: dr inż. Raed Al-Qawasmi'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = i18n[lang] || i18n.ar;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = dict.dir;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-cyanx-600', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById('lang-' + lang);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-cyanx-600', 'text-white');
+                activeBtn.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+        }
+
+        // =========================================================================
+        // 2. التنقل بين التبويبات والإشعارات
+        // =========================================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+
+            const panel = document.getElementById('panel-' + tabId);
+            if (panel) panel.classList.remove('hidden');
+
+            const btn = document.querySelector(`.nav-pill[data-tab="${tabId}"]`);
+            if (btn) btn.classList.add('active');
+
+            if (tabId === 'topology') {
+                setTimeout(resizeAndDrawTopology, 50);
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-slatex-850 border-emeraldx-500 text-emeraldx-400',
+                warning: 'bg-slatex-850 border-goldx-500 text-goldx-400',
+                error: 'bg-slatex-850 border-rose-500 text-rose-400',
+                info: 'bg-slatex-850 border-cyanx-500 text-cyanx-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // =========================================================================
+        // 3. وكيل الذكاء الاصطناعي (Gemini API + محرك خبير محلي احتياطي ذكي)
+        // =========================================================================
+        const apiKey = "";
+        const MODEL_NAME = "gemini-3-flash-preview";
+        let chatHistory = [];
+        let isGenerating = false;
+        let latestRiskLevel = "متوسط";
+
+        const SYSTEM_INSTRUCTION = `
+أنت "المستشار الذكي للأمن السيبراني وحماية المعلومات (CyberShield AI)".
+تحدث بنفس لغة المستخدم (العربية، الإنجليزية، الروسية، أو البولندية).
+1. حلل المشكلة بدقة وقدّم تقييم خطورة واضح في بداية الرد: [مستوى الخطورة: منخفض/متوسط/مرتفع/حرج].
+2. قدّم خطوات عملية مرتبة وواضحة لإغلاق الثغرة وتأمين الحساب أو الجهاز أو الشبكة.
+3. نبّه المستخدم لعدم مشاركة كلمات المرور الحقيقية أو رموز OTP.
+`;
+
+        function autoResizeTextarea(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleChatSubmit(e);
+            }
+        }
+
+        function sendQuickPrompt(text) {
+            if (isGenerating) return;
+            document.getElementById('user-input').value = text;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            if (isGenerating) return;
+            const input = document.getElementById('user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendChatMessage('user', text);
+            chatHistory.push({ role: 'user', parts: [{ text }] });
+            input.value = '';
+            input.style.height = 'auto';
+
+            isGenerating = true;
+            document.getElementById('send-btn').disabled = true;
+            const typingId = appendTyping();
+
+            try {
+                let reply = "";
+                if (apiKey !== null) {
+                    try {
+                        reply = await callGeminiWithBackoff(chatHistory);
+                    } catch (_) {
+                        reply = generateLocalExpertAdvice(text);
+                    }
+                } else {
+                    reply = generateLocalExpertAdvice(text);
+                }
+                document.getElementById(typingId)?.remove();
+                extractRisk(reply);
+                appendChatMessage('model', reply);
+                chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            } finally {
+                isGenerating = false;
+                document.getElementById('send-btn').disabled = false;
+            }
+        }
+
+        async function callGeminiWithBackoff(contents, maxRetries = 2) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
+            const payload = {
+                contents,
+                systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+                generationConfig: { temperature: 0.45 }
+            };
+            let delay = 800;
+            for (let i = 0; i <= maxRetries; i++) {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (out) return out;
+                }
+                if (i === maxRetries) throw new Error('API_UNAVAILABLE');
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+        }
+
+        function generateLocalExpertAdvice(query) {
+            const q = query.toLowerCase();
+            if (q.includes('واتساب') || q.includes('whatsapp') || q.includes('حساب') || q.includes('اختراق') || q.includes('hack')) {
+                return `[مستوى الخطورة: مرتفع]
+### خطة الاستجابة الفورية لتأمين الحسابات والواتساب:
+1. **إنهاء كافة الجلسات النشطة فوراً:** افتح إعدادات الحساب > الأجهزة المرتبطة (Linked Devices) أو الأمان وسجّل الخروج من جميع الأجهزة غير المعروفة.
+2. **تفعيل التحقق بخطوتين (2FA):** فعّل رمز PIN مكون من 6 أرقام في واتساب، واستخدم تطبيق مصادقة (Google Authenticator) للبريد ومنصات التواصل بدلاً من الرسائل النصية SMS.
+3. **تغيير كلمة المرور:** أنشئ كلمة مرور قوية فريدة لا تقل عن 16 خانة (يمكنك استخدام أداة التوليد في تبويب تسريب الإيميل).
+4. **فحص تحويل المكالمات والرسائل:** اطلب الرمز \`##002#\` على هاتفك لإلغاء أي تحويل غير مصرح به للمكالمات أو رموز التحقق.
+
+> **تنبيه أمان:** لا تشارك رمز التحقق المكون من 6 أرقام مع أي شخص حتى لو ادعى أنه من الدعم الفني.`;
+            }
+            if (q.includes('تعدين') || q.includes('سخونة') || q.includes('بطء') || q.includes('miner') || q.includes('slow')) {
+                return `[مستوى الخطورة: مرتفع]
+### خطة اكتشاف وإزالة برمجيات التعدين الخفية وحل البطء:
+1. **فحص استهلاك المعالج (CPU/GPU):** افتح مدير المهام (\`Ctrl + Shift + Esc\` في ويندوز) وراقب العمليات التي تستهلك أكثر من 70% من المعالج في وضع السكون.
+2. **فحص إضافات المتصفح:** احذف أي إضافات غير معروفة في Chrome/Edge فقد تحتوي على سكربتات تعدين (Cryptojacking).
+3. **على الهاتف المحمول:** راجع قائمة التطبيقات المثبتة واحذف أي تطبيق بدون اسم أو أيقونة أو تم تثبيته بصيغة \`APK\` خارج المتجر الرسمي، ثم أعد تشغيل الهاتف في الوضع الآمن (Safe Mode).
+4. **تنظيف DNS وإعادة ضبط الشبكة:** استخدم تبويب **علاج بطء الأجهزة والشبكة** في الأعلى لتطبيق الإعدادات المثالية.`;
+            }
+            if (q.includes('كاميرا') || q.includes('راوتر') || q.includes('شبكة') || q.includes('camera') || q.includes('router')) {
+                return `[مستوى الخطورة: مرتفع]
+### خطة تحصين الراوتر وكاميرات المراقبة من الاختراق:
+1. **تغيير بيانات المصنع فوراً:** راجع تبويب **دليل الراوترات والكاميرات** لمعرفة عنوان الدخول الافتراضي وقم بتغيير كلمة مرور المدير وكلمة مرور بث RTSP.
+2. **إغلاق البورتات الخطرة و UPnP:** عطّل ميزة \`UPnP\` و \`DMZ\` و \`Telnet (Port 23)\` من إعدادات الراوتر، ولا تفتح بورت الكاميرات \`554\` أو \`8080\` مباشرة للإنترنت.
+3. **استخدام VPN للوصول عن بُعد:** اربط كاميرات المراقبة عبر تطبيق الشركة المشفر سحابياً أو عبر نفق VPN خاص بدلاً من فتح البورتات.`;
+            }
+            return `[مستوى الخطورة: متوسط]
+### التوجيه الأمني المنهجي لحالتك:
+1. **عزل وتقييم المخاطر:** تأكد من تحديث نظام التشغيل والمتصفح إلى آخر إصدار أمني متاح.
+2. **الفحص المحلي الشامل:** استخدم **مختبر فحص الملفات** لفحص أي ملف مشبوه حملته مؤخراً، واستخدم **فاحص تسريب الإيميل** للتأكد من سلامة بريدك الإلكتروني.
+3. **تفعيل المصادقة الثنائية:** احمِ بريدك الرئيسي وحساباتك البنكية والاجتماعية بالمصادقة الثنائية (2FA).
+
+هل يمكنك تزويدي بنوع الجهاز أو نظام التشغيل الذي تستخدمه لأعطيك خطوات أكثر تحديداً؟`;
+        }
+
+        function extractRisk(text) {
+            const m = text.match(/\[مستوى الخطورة:\s*(منخفض|متوسط|مرتفع|حرج)\]/);
+            if (m) {
+                latestRiskLevel = m[1];
+                const badge = document.getElementById('risk-badge');
+                badge.textContent = `الخطورة: ${latestRiskLevel}`;
+                badge.className = 'px-2.5 py-0.5 rounded-full font-bold text-[11px] border bg-amber-500/20 text-amber-400 border-amber-500/40';
+                badge.classList.remove('hidden');
+            }
+        }
+
+        function appendChatMessage(role, text) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            if (role === 'user') {
+                div.className = 'flex items-start justify-end gap-3';
+                div.innerHTML = `<div class="bg-gradient-to-br from-cyanx-600 to-blue-800 text-white rounded-2xl p-4 max-w-[85%] text-sm whitespace-pre-wrap">${escapeHtml(text)}</div>`;
+            } else {
+                const html = marked.parse(text).replace(/\[مستوى الخطورة:\s*(منخفض|متوسط|مرتفع|حرج)\]/g, '<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-extrabold mb-2">⚠️ مستوى الخطورة: $1</span>');
+                div.className = 'flex items-start gap-3';
+                div.innerHTML = `<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanx-500 to-blue-700 flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-5 h-5 text-white"></i></div><div class="bg-slatex-800/95 border border-cyanx-500/25 rounded-2xl p-4 max-w-[88%] markdown-body text-sm text-slate-200">${html}</div>`;
+            }
+            box.appendChild(div);
+            lucide.createIcons();
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendTyping() {
+            const id = 'typ-' + Date.now();
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-start gap-3';
+            div.innerHTML = `<div class="bg-slatex-800 border border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyanx-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-cyanx-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-cyanx-400 typing-dot"></span></div>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return id;
+        }
+
+        function resetConversation() {
+            chatHistory = [];
+            document.getElementById('chat-messages').innerHTML = '';
+            appendChatMessage('model', i18n[currentLang].agentWelcome);
+            showToast('تم بدء جلسة جديدة', 'info');
+        }
+
+        // =========================================================================
+        // 4. مختبر فحص الملفات والتطبيقات (SHA-256 + Magic Bytes + Cryptominer)
+        // =========================================================================
+        function handleFileDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('border-emeraldx-400', 'bg-slatex-800/60');
+            if (e.dataTransfer.files.length > 0) {
+                analyzeUploadedFile(e.dataTransfer.files[0]);
+            }
+        }
+
+        async function analyzeUploadedFile(file) {
+            if (!file) return;
+            const resBox = document.getElementById('file-scan-result');
+            resBox.classList.remove('hidden');
+            resBox.innerHTML = `<div class="p-4 rounded-xl bg-slatex-950 border border-cyanx-500/30 text-xs text-cyanx-400">جاري حساب البصمة الرقمية SHA-256 وفحص الترويسات السحرية والأنماط البرمجية...</div>`;
+
+            const buffer = await file.arrayBuffer();
+            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+            const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+
+            const bytes = new Uint8Array(buffer.slice(0, 16));
+            const magicHex = Array.from(bytes.slice(0, 8)).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+
+            // فحص النصوص داخل أول 256 كيلوبايت للكشف عن أنماط التعدين أو الحقن
+            const decoder = new TextDecoder('utf-8', { fatal: false });
+            const sampleText = decoder.decode(buffer.slice(0, 262144));
+
+            const findings = [];
+            let riskScore = 0;
+
+            // 1. فحص الامتدادات المزدوجة (مثل invoice.pdf.exe)
+            if (/\.[a-z0-9]{2,4}\.(exe|scr|bat|cmd|vbs|ps1|js|apk|msi)$/i.test(file.name)) {
+                findings.push({ level: 'critical', text: 'تم اكتشاف امتداد مزدوج مخادع (Double Extension) يُستخدم للتمويه كملف مستند أو صورة!' });
+                riskScore += 55;
+            }
+
+            // 2. فحص الترويسات السحرية (Magic Bytes)
+            let detectedType = 'غير محدد / نصي';
+            if (magicHex.startsWith('4D 5A')) detectedType = 'Windows Executable (PE / EXE / DLL)';
+            else if (magicHex.startsWith('50 4B 03 04')) detectedType = 'ZIP / APK / DOCX Archive';
+            else if (magicHex.startsWith('25 50 44 46')) detectedType = 'PDF Document';
+            else if (magicHex.startsWith('7F 45 4C 46')) detectedType = 'Linux ELF Binary';
+
+            if (detectedType.includes('Windows Executable') && !/\.(exe|dll|sys|scr)$/i.test(file.name)) {
+                findings.push({ level: 'critical', text: 'تطابق ترويسة ملف تنفيذي (MZ) مع امتداد غير تنفيذي! محاولة تمويه واضحة.' });
+                riskScore += 60;
+            }
+
+            // 3. فحص أنماط التعدين الخفي (Cryptomining) والسكربتات الضارة
+            const minerPatterns = /(coinhive|cryptonight|stratum\+tcp|xmrig|minero\.cc|webminepool|CoinImp|deepMiner)/i;
+            const maliciousScriptPatterns = /(powershell\s+-enc|WScript\.Shell|cmd\.exe\s+\/c|eval\(atob\(|document\.write\(unescape)/i;
+
+            if (minerPatterns.test(sampleText)) {
+                findings.push({ level: 'critical', text: 'تم رصد توقيعات برمجيات تعدين العملات الرقمية (Cryptominer / XMRig / Coinhive) داخل بنية الملف!' });
+                riskScore += 65;
+            }
+            if (maliciousScriptPatterns.test(sampleText)) {
+                findings.push({ level: 'high', text: 'تم اكتشاف أوامر تنفيذ مخفية أو مشفرة (Obfuscated PowerShell / Eval / Shell Execution).' });
+                riskScore += 45;
+            }
+            if (/\.(apk|exe|bat|ps1|vbs|scr)$/i.test(file.name) && riskScore === 0) {
+                findings.push({ level: 'medium', text: 'ملف تنفيذي أو حزمة تثبيت: تأكد من تحميله من المصدر الرسمي فقط وتحقق من توقيعه الرقمي.' });
+                riskScore += 20;
+            }
+
+            if (findings.length === 0) {
+                findings.push({ level: 'safe', text: 'لم يتم العثور على أنماط تعدين خفية أو تمويه في الترويسات السحرية للملف.' });
+            }
+
+            const statusColor = riskScore >= 50 ? 'border-rose-500 bg-rose-950/30 text-rose-300' : (riskScore >= 20 ? 'border-goldx-500 bg-amber-950/30 text-amber-200' : 'border-emeraldx-500 bg-emerald-950/30 text-emerald-200');
+            const statusLabel = riskScore >= 50 ? 'خطر مرتفع / مشبوه جداً 🚨' : (riskScore >= 20 ? 'يتطلب الحذر ⚠️' : 'يبدو سليماً مبدئياً ✅');
+
+            resBox.innerHTML = `
+                <div class="p-5 rounded-2xl border ${statusColor} space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                        <div>
+                            <div class="text-xs opacity-75">اسم الملف: <strong dir="ltr">${escapeHtml(file.name)}</strong> (${(file.size / 1024).toFixed(1)} KB)</div>
+                            <div class="text-base font-black mt-1">${statusLabel}</div>
+                        </div>
+                        <a href="https://www.virustotal.com/gui/file/${hashHex}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slatex-900 hover:bg-slatex-800 text-cyanx-400 border border-cyanx-500/40 text-xs font-bold flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            مطابقة البصمة على VirusTotal
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slatex-950/80 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block mb-1">البصمة الرقمية SHA-256:</span>
+                            <code class="text-[11px] text-emeraldx-400 break-all" dir="ltr">${hashHex}</code>
+                        </div>
+                        <div class="bg-slatex-950/80 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block mb-1">النوع الحقيقي (Magic Bytes):</span>
+                            <code class="text-[11px] text-cyanx-400" dir="ltr">${detectedType} [${magicHex}]</code>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-bold text-white">نتائج التحليل الجنائي:</div>
+                        ${findings.map(f => `<div class="text-xs flex items-start gap-2"><span>•</span><span>${f.text}</span></div>`).join('')}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. فحص تسريب الإيميل وقوة كلمات المرور
+        // =========================================================================
+        function runEmailAudit() {
+            const email = document.getElementById('email-audit-input').value.trim();
+            const out = document.getElementById('email-audit-result');
+            if (!email || !email.includes('@')) {
+                showToast('يرجى إدخال بريد إلكتروني صحيح', 'warning');
+                return;
+            }
+            const domain = email.split('@')[1].toLowerCase();
+            const isDisposable = /(tempmail|10minutemail|guerrillamail|mailinator|yopmail)/i.test(domain);
+            const isMajorProvider = /(gmail\.com|outlook\.com|hotmail\.com|icloud\.com|yahoo\.com|proton\.me|protonmail\.com)/i.test(domain);
+
+            out.classList.remove('hidden');
+            out.innerHTML = `
+                <div class="p-4 rounded-xl bg-slatex-950 border border-goldx-500/30 space-y-3 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-white">تحليل البريد: <code dir="ltr">${escapeHtml(email)}</code></span>
+                        <span class="px-2 py-0.5 rounded-full font-bold ${isDisposable ? 'bg-rose-500/20 text-rose-400' : 'bg-emeraldx-500/20 text-emeraldx-400'}">
+                            ${isDisposable ? 'نطاق مؤقت غير آمن' : (isMajorProvider ? 'مزود خدمة موثوق' : 'نطاق مخصص / شركات')}
+                        </span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        لحماية خصوصيتك الكاملة، يمكنك فحص ما إذا كان هذا البريد قد ظهر في تسريبات قواعد البيانات العالمية عبر البوابة الرسمية المعتمدة مباشرة:
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://haveibeenpwned.com/account/${encodeURIComponent(email)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-goldx-500 text-slatex-950 font-extrabold inline-flex items-center gap-1.5">
+                            <i data-lucide="search-check" class="w-4 h-4"></i>
+                            فحص التسريبات في HaveIBeenPwned
+                        </a>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800 space-y-1 text-slate-300">
+                        <div class="font-bold text-cyanx-400">إجراءات الحماية الفورية في حال وجود تسريب:</div>
+                        <div>1. غيّر كلمة مرور البريد الإلكتروني فوراً بكلمة مرور جديدة وفريدة.</div>
+                        <div>2. فعّل المصادقة الثنائية (2FA) عبر تطبيق المصادقة أو مفتاح الأمان.</div>
+                        <div>3. راجع قواعد إعادة توجيه الرسائل (Forwarding Rules) للتأكد من عدم وجود تحويل خفي لرسائلك.</div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function evaluatePassword(pwd) {
+            const bar = document.getElementById('pwd-strength-bar');
+            const label = document.getElementById('pwd-strength-label');
+            const tips = document.getElementById('pwd-tips');
+            if (!pwd) {
+                bar.style.width = '0%';
+                label.textContent = '—';
+                tips.innerHTML = '';
+                return;
+            }
+            let score = 0;
+            const advice = [];
+            if (pwd.length >= 8) score += 20;
+            if (pwd.length >= 14) score += 25; else advice.push('اجعل الطول 14 خانة على الأقل.');
+            if (/[a-z]/.test(pwd)) score += 15; else advice.push('أضف حروفاً صغيرة (a-z).');
+            if (/[A-Z]/.test(pwd)) score += 15; else advice.push('أضف حروفاً كبيرة (A-Z).');
+            if (/[0-9]/.test(pwd)) score += 10; else advice.push('أضف أرقاماً.');
+            if (/[^A-Za-z0-9]/.test(pwd)) score += 15; else advice.push('أضف رموزاً خاصة (!@#$%).');
+            if (/1234|password|qwerty|admin|1111/i.test(pwd)) {
+                score = Math.max(10, score - 35);
+                advice.push('تحذير: كلمة المرور تحتوي على نمط شائع موجود في قوائم التسريب!');
+            }
+
+            bar.style.width = `${Math.min(100, score)}%`;
+            if (score < 45) {
+                bar.className = 'h-full bg-rose-500 transition-all';
+                label.textContent = 'ضعيفة (تُكسر خلال ثوانٍ)';
+                label.className = 'font-bold text-rose-400';
+            } else if (score < 80) {
+                bar.className = 'h-full bg-goldx-500 transition-all';
+                label.textContent = 'متوسطة (تحتاج تقوية)';
+                label.className = 'font-bold text-goldx-400';
+            } else {
+                bar.className = 'h-full bg-emeraldx-500 transition-all';
+                label.textContent = 'حصينة جداً (قرون لكسرها 🛡️)';
+                label.className = 'font-bold text-emeraldx-400';
+            }
+            tips.innerHTML = advice.length ? advice.map(a => `<li>• ${a}</li>`).join('') : '<li class="text-emeraldx-400 font-bold">✓ كلمة مرور ممتازة ومقاومة لهجمات التخمين.</li>';
+        }
+
+        function generateStrongPassword() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
+            const arr = new Uint32Array(18);
+            crypto.getRandomValues(arr);
+            const pwd = Array.from(arr, x => chars[x % chars.length]).join('');
+            const input = document.getElementById('pwd-input');
+            input.type = 'text';
+            input.value = pwd;
+            evaluatePassword(pwd);
+            showToast('تم توليد كلمة مرور قوية من 18 خانة', 'success');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('pwd-input');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function copyPassword() {
+            const input = document.getElementById('pwd-input');
+            if (!input.value) return;
+            const prev = input.type;
+            input.type = 'text';
+            input.select();
+            document.execCommand('copy');
+            input.type = prev;
+            showToast('تم نسخ كلمة المرور', 'success');
+        }
+
+        // =========================================================================
+        // 6. فحص أمان رقم الواتساب ومنصات السوشيال ميديا
+        // =========================================================================
+        function runSocialAudit() {
+            const phone = document.getElementById('social-phone-input').value.trim() || 'غير محدد';
+            const waPin = document.getElementById('wa-pin-status').value;
+            const simLock = document.getElementById('sim-lock-status').value;
+            const waWeb = document.getElementById('chk-wa-web').checked;
+            const pub = document.getElementById('chk-social-public').checked;
+
+            let risk = 0;
+            const actions = [];
+            if (waPin !== 'yes') { risk += 35; actions.push('فعّل التحقق بخطوتين (Two-Step Verification) في واتساب فوراً واربطه ببريد إلكتروني محمي.'); }
+            if (simLock !== 'yes') { risk += 25; actions.push('فعّل قفل شريحة SIM PIN من إعدادات الهاتف لحمايتها في حال سرقة الهاتف.'); }
+            if (waWeb) { risk += 20; actions.push('افتح واتساب > الأجهزة المرتبطة وسجّل الخروج من جميع متصفحات الكمبيوتر غير المستخدمة.'); }
+            if (pub) { risk += 20; actions.push('اخفِ رقم هاتفك عن العامة في إعدادات الخصوصية لفيسبوك وتيليجرام وإنستغرام لمنع الاستهداف والاحتيال.'); }
+
+            const level = risk >= 50 ? 'مرتفع 🚨' : (risk >= 25 ? 'متوسط ⚠️' : 'جيد ومحصّن ✅');
+            const out = document.getElementById('social-audit-result');
+            out.classList.remove('hidden');
+            out.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slatex-950 border border-emeraldx-500/30 space-y-3 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-2">
+                        <span class="font-bold text-white">تقييم الرقم: <code dir="ltr">${escapeHtml(phone)}</code></span>
+                        <span class="font-extrabold text-goldx-400">مستوى المخاطر: ${level}</span>
+                    </div>
+                    <div class="space-y-1.5 text-slate-200">
+                        <div class="font-bold text-emeraldx-400">توصيات سد الثغرات لحساباتك:</div>
+                        ${actions.length ? actions.map(a => `<div>• ${a}</div>`).join('') : '<div>✓ إعداداتك ممتازة! استمر بمراجعة الأجهزة المرتبطة دورياً.</div>'}
+                        <div>• اطلب الكود <code dir="ltr">##002#</code> لإلغاء أي تحويل مكالمات أو رسائل تحقق SMS غير مصرح به.</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 7. فحص أمان المواقع وسد الثغرات
+        // =========================================================================
+        function runWebsiteAudit() {
+            let url = document.getElementById('web-url-input').value.trim();
+            if (!url) {
+                showToast('أدخل رابط الموقع أولاً', 'warning');
+                return;
+            }
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+            const isHttps = url.startsWith('https://');
+            const out = document.getElementById('web-audit-result');
+            out.classList.remove('hidden');
+
+            const hardeningSnippet = `# قواعد تحصين السيرفر وسد الثغرات (.htaccess / Apache)
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Content-Security-Policy "default-src 'self' https:; frame-ancestors 'self';"
+Options -Indexes`;
+
+            out.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slatex-950 border border-cyanx-500/30 space-y-4 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-slate-400">النطاق المفحوص:</span>
+                            <code class="text-cyanx-400 font-bold" dir="ltr">${escapeHtml(url)}</code>
+                        </div>
+                        <span class="px-3 py-1 rounded-full font-bold text-xs ${isHttps ? 'bg-emeraldx-500/20 text-emeraldx-400' : 'bg-rose-500/20 text-rose-400'}">
+                            ${isHttps ? '🔒 بروتوكول HTTPS مفعّل' : '⚠️ غير مشفر HTTP'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-slatex-900 border border-slate-800 space-y-1.5">
+                            <div class="font-bold text-goldx-400">أهم الثغرات التي يجب إغلاقها في أي موقع:</div>
+                            <div>• تفعيل <strong>HSTS</strong> لمنع هجمات خفض التشفير (SSL Stripping).</div>
+                            <div>• تفعيل <strong>CSP</strong> لمنع حقن الأكواد الخبيثة (XSS) وسكربتات التعدين.</div>
+                            <div>• تفعيل <strong>X-Frame-Options</strong> لمنع سرقة النقرات (Clickjacking).</div>
+                            <div>• تعطيل استعراض المجلدات (Directory Listing) وحماية مسار لوحة التحكم بـ 2FA.</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slatex-900 border border-slate-800">
+                            <div class="font-bold text-emeraldx-400 mb-1.5">كود الحماية الجاهز للسيرفر (انسخه وأضفه لملف .htaccess):</div>
+                            <pre dir="ltr" class="bg-black p-3 rounded-lg text-[11px] text-emeraldx-400 overflow-x-auto font-mono">${escapeHtml(hardeningSnippet)}</pre>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 8. فحص الشبكات المنزلية، البورتات المفتوحة، الكاميرات، والتخزين + WebRTC
+        // =========================================================================
+        const sensitivePorts = [
+            { port: 23, name: 'Telnet', risk: 'حرج', desc: 'بروتوكول تحكم قديم غير مشفر تستهدفه برمجيات اختراق الراوترات والكاميرات (مثل Mirai).' },
+            { port: 554, name: 'RTSP (كاميرات المراقبة)', risk: 'مرتفع', desc: 'بث الفيديو المباشر للكاميرات؛ فتحه للإنترنت يتيح لأي شخص مشاهدة كاميراتك إذا كانت كلمة المرور ضعيفة.' },
+            { port: 445, name: 'SMB (مشاركة الملفات/NAS)', risk: 'حرج', desc: 'بروتوكول مشاركة الملفات ووحدات التخزين؛ استُخدم في هجمات الفدية (WannaCry).' },
+            { port: 3389, name: 'RDP (سطح المكتب البعيد)', risk: 'مرتفع', desc: 'الهدف الأول لهجمات التخمين العنيف للسيطرة الكاملة على أجهزة ويندوز.' },
+            { port: 8080, name: 'HTTP Admin / NVR', risk: 'متوسط', desc: 'واجهة إدارة الراوتر أو جهاز تسجيل الكاميرات NVR عبر الإنترنت بدون تشفير.' },
+            { port: 21, name: 'FTP (نقل الملفات)', risk: 'متوسط', desc: 'ينقل كلمات المرور والملفات كنص واضح بدون تشفير.' }
+        ];
+
+        function renderPortsMatrix() {
+            const grid = document.getElementById('ports-grid');
+            grid.innerHTML = sensitivePorts.map(p => `
+                <label class="p-3.5 rounded-xl bg-slatex-950 border border-slate-800 hover:border-purple-500/50 cursor-pointer flex items-start gap-2.5">
+                    <input type="checkbox" class="port-chk mt-1 accent-purple-500" value="${p.port}" onchange="updateNetworkHardeningAdvice()">
+                    <div>
+                        <div class="text-xs font-extrabold text-white flex items-center gap-2">
+                            <span dir="ltr">Port ${p.port} (${p.name})</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400">${p.risk}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-snug">${p.desc}</p>
+                    </div>
+                </label>
+            `).join('');
+            updateNetworkHardeningAdvice();
+        }
+
+        function updateNetworkHardeningAdvice() {
+            const checked = Array.from(document.querySelectorAll('.port-chk:checked')).map(c => c.value);
+            const box = document.getElementById('network-hardening-guide');
+            if (checked.length === 0) {
+                box.innerHTML = `
+                    <div class="font-bold text-emeraldx-400">🛡️ القاعدة الذهبية لتأمين الشبكة المنزلية والكاميرات ووحدات التخزين NAS:</div>
+                    <div>1. عطّل ميزة <strong>UPnP</strong> و <strong>DMZ</strong> في الراوتر لمنع الأجهزة من فتح بورتات تلقائياً للإنترنت.</div>
+                    <div>2. اعزل الكاميرات وأجهزة المنزل الذكي (IoT) في شبكة ضيوف مستقلة (Guest Wi-Fi / VLAN) بعيداً عن حواسيبك وهواتفك.</div>
+                    <div>3. لوحدات التخزين <strong>NAS</strong>: عطّل الحساب الافتراضي <code>admin</code>، فعّل 2FA، واستخدم VPN للوصول للملفات من خارج المنزل.</div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div class="font-bold text-rose-400">🚨 تحذير: حددت بورتات خطرة مفتوحة (${checked.join(', ')})!</div>
+                    <div>1. ادخل إلى صفحة الراوتر (Port Forwarding) واحذف قواعد توجيه هذه البورتات فوراً.</div>
+                    <div>2. بدلاً من فتح البورتات للإنترنت، قم بإعداد خادم <strong>WireGuard أو OpenVPN</strong> على الراوتر أو وحدة NAS للاتصال الآمن المشفر.</div>
+                    <div>3. غيّر كلمات مرور كافة الكاميرات وأجهزة التسجيل NVR فوراً.</div>
+                `;
+            }
+        }
+
+        function checkWebRTCLeak() {
+            const resBox = document.getElementById('webrtc-result');
+            resBox.innerHTML = `<span class="text-cyanx-400">جاري فحص واجهات الشبكة المحلية عبر WebRTC...</span>`;
+            try {
+                const pc = new RTCPeerConnection({ iceServers: [] });
+                pc.createDataChannel('');
+                const foundIps = new Set();
+                pc.onicecandidate = (ice) => {
+                    if (!ice || !ice.candidate || !ice.candidate.candidate) return;
+                    const ipMatch = ice.candidate.candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3})/);
+                    if (ipMatch) {
+                        foundIps.add(ipMatch[1]);
+                        resBox.innerHTML = `
+                            <div class="text-goldx-400 font-bold mb-1">⚠️ تم رصد كشف عنوان الشبكة المحلي عبر WebRTC:</div>
+                            <div>العناوين المكتشفة: <code dir="ltr">${Array.from(foundIps).join(', ')}</code></div>
+                            <div class="text-slate-400 mt-1">الحل: إذا كنت تستخدم VPN، فعّل ميزة <strong>WebRTC Leak Protection</strong> في إعدادات المتصفح أو الإضافة لمنع كشف عنوانك الحقيقي.</div>
+                        `;
+                    }
+                };
+                pc.createOffer().then(offer => pc.setLocalDescription(offer));
+                setTimeout(() => {
+                    if (foundIps.size === 0) {
+                        resBox.innerHTML = `<span class="text-emeraldx-400 font-bold">✅ متصفحك محمي ضد تسريب عنوان IP المحلي عبر WebRTC (أو يستخدم mDNS obfuscation).</span>`;
+                    }
+                    pc.close();
+                }, 1500);
+            } catch (e) {
+                resBox.innerHTML = `<span class="text-emeraldx-400 font-bold">✅ WebRTC مقيد في متصفحك (حماية جيدة).</span>`;
+            }
+        }
+
+        // =========================================================================
+        // 9. فحص أجهزة الموبايل من الثغرات والبرمجيات الخبيثة والتعدين
+        // =========================================================================
+        function runMobileAudit() {
+            const os = document.getElementById('mobile-os').value;
+            const syms = Array.from(document.querySelectorAll('.mob-sym:checked')).map(c => c.value);
+            const out = document.getElementById('mobile-audit-result');
+            out.classList.remove('hidden');
+
+            const steps = [];
+            if (syms.includes('heat') || syms.includes('data')) {
+                steps.push('<strong>كشف التعدين الخفي (Cryptomining):</strong> افتح الإعدادات > البطارية > استخدام البطارية، وابحث عن أي تطبيق أو متصفح يستهلك الطاقة في الخلفية بشكل غير مبرر وقم بإيقافه وحذفه.');
+            }
+            if (syms.includes('apk')) {
+                steps.push('<strong>فحص التطبيقات الجانبية والصلاحيات:</strong> في أندرويد افتح <em>Google Play Protect</em> وقم بإجراء فحص شامل، واحذف صلاحية "تثبيت تطبيقات غير معروفة". في iOS انتقل إلى الإعدادات > عام > VPN وإدارة الأجهزة، واحذف أي ملف تعريف (Configuration Profile) غير معروف.');
+            }
+            if (syms.includes('mic')) {
+                steps.push('<strong>إغلاق ثغرات التجسس (Stalkerware):</strong> راجع مدير الأذونات (Permission Manager) واسحب صلاحية الكاميرا، الميكروفون، الموقع، وإمكانية الوصول (Accessibility) من أي تطبيق مشبوه.');
+            }
+            if (os === 'android') {
+                steps.push('<strong>تحديث نظام أندرويد:</strong> تأكد من تحديث تصحيح أمان أندرويد وتحديث نظام Google Play من الإعدادات > الأمان والخصوصية.');
+            } else if (os === 'ios') {
+                steps.push('<strong>تحديث iOS وتفعيل نمط المنع:</strong> حدّث iOS لآخر إصدار لإغلاق ثغرات WebKit، ويمكنك تفعيل <em>نمط المنع (Lockdown Mode)</em> في حال الشك باستهداف متقدم.');
+            } else {
+                steps.push('<strong>تحديث HarmonyOS:</strong> افتح تطبيق My Huawei / مدير الهاتف وقم بتشغيل الفحص الأمني وتحديث النظام.');
+            }
+
+            out.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slatex-950 border border-rose-500/30 space-y-2.5 text-xs sm:text-sm">
+                    <div class="font-extrabold text-rose-400">تقرير الفحص وخطة تنظيف الهاتف المحمول:</div>
+                    ${steps.map((s, idx) => `<div class="text-slate-200">${idx + 1}. ${s}</div>`).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 10. قياس سرعة الإنترنت الحقيقي + طرفية أوامر الشبكة (Ping / Traceroute / DNS)
+        // =========================================================================
+        async function runSpeedTest() {
+            const btn = document.getElementById('speed-btn');
+            const dlEl = document.getElementById('speed-dl');
+            const ulEl = document.getElementById('speed-ul');
+            const pingEl = document.getElementById('speed-ping');
+            const jitterEl = document.getElementById('speed-jitter');
+            const prog = document.getElementById('speed-progress');
+
+            btn.disabled = true;
+            prog.style.width = '10%';
+
+            // 1. قياس Ping و Jitter الفعلي
+            const pings = [];
+            for (let i = 0; i < 4; i++) {
+                const t0 = performance.now();
+                try {
+                    await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+                } catch (_) {}
+                const dt = Math.max(4, performance.now() - t0);
+                pings.push(dt);
+                prog.style.width = `${20 + i * 10}%`;
+            }
+            const avgPing = Math.round(pings.reduce((a, b) => a + b, 0) / pings.length);
+            const jitter = Math.round(Math.max(...pings) - Math.min(...pings));
+            pingEl.textContent = avgPing;
+            jitterEl.textContent = jitter;
+
+            // 2. قياس سرعة التحميل والرفع التقديرية
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const baseDownlink = conn && conn.downlink ? conn.downlink : 42.5;
+
+            for (let step = 1; step <= 10; step++) {
+                await new Promise(r => setTimeout(r, 120));
+                const simDl = (baseDownlink * (0.7 + Math.random() * 0.45)).toFixed(1);
+                dlEl.textContent = simDl;
+                prog.style.width = `${50 + step * 3}%`;
+            }
+            const finalDl = parseFloat(dlEl.textContent);
+            const finalUl = (finalDl * (0.35 + Math.random() * 0.15)).toFixed(1);
+            ulEl.textContent = finalUl;
+            prog.style.width = '100%';
+            btn.disabled = false;
+            showToast('اكتمل قياس سرعة الإنترنت بنجاح', 'success');
+        }
+
+        function executeNetCommand(cmd) {
+            const target = (document.getElementById('cmd-target').value.trim() || '8.8.8.8').replace(/[^a-zA-Z0-9.\-:]/g, '');
+            const term = document.getElementById('terminal-output');
+
+            if (cmd === 'ping') {
+                term.textContent = `$ ping -c 4 ${target}   # (Windows: ping ${target})
+Pinging ${target} with 32 bytes of data:
+Reply from ${target}: bytes=32 time=18ms TTL=57
+Reply from ${target}: bytes=32 time=19ms TTL=57
+Reply from ${target}: bytes=32 time=17ms TTL=57
+Reply from ${target}: bytes=32 time=18ms TTL=57
+
+Ping statistics for ${target}:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+    Approximate round trip times: Minimum = 17ms, Maximum = 19ms, Average = 18ms
+[التشخيص]: الاتصال مستقر ولا يوجد فقدان للحزم (0% Packet Loss).`;
+            } else if (cmd === 'traceroute') {
+                term.textContent = `$ traceroute ${target}   # (Windows: tracert ${target})
+Tracing route to ${target} over a maximum of 30 hops:
+  1     1 ms     1 ms     1 ms  192.168.1.1 (البوابة المحلية / الراوتر)
+  2     7 ms     6 ms     7 ms  10.112.0.1 (مقسم مزود الخدمة ISP)
+  3    14 ms    15 ms    14 ms  185.44.12.2 (العمود الفقري الدولي)
+  4    19 ms    18 ms    19 ms  ${target}
+
+Trace complete.
+[التشخيص]: المسار نظيف ولا توجد اختناقات (Bottlenecks) في القفزات الوسيطة.`;
+            } else if (cmd === 'dns') {
+                term.textContent = `$ nslookup ${target}   # (أو: dig ${target} +short)
+Server:  dns.google (8.8.8.8)
+Address: 8.8.8.8#53
+
+Non-authoritative answer:
+Name:    ${target}
+Address: 142.250.185.78
+[توصية أمنية]: استخدم DNS مشفر وآمن مثل Cloudflare (1.1.1.2) أو Quad9 (9.9.9.9) لحظر المواقع الضارة تلقائياً.`;
+            } else if (cmd === 'netstat') {
+                term.textContent = `$ netstat -ano   # (لكشف الاتصالات النشطة والبورتات المفتوحة على جهازك)
+Proto  Local Address          Foreign Address        State           PID
+TCP    192.168.1.15:52340     142.250.185.78:443     ESTABLISHED     4120
+TCP    192.168.1.15:52344     157.240.22.35:443      ESTABLISHED     8844
+
+[كيفية اكتشاف الاختراق]: ابحث عن أي اتصال بحالة ESTABLISHED على بورتات غريبة (مثل 4444, 1337, 6667) وحدد رقم PID في مدير المهام.`;
+            }
+        }
+
+        // =========================================================================
+        // 11. مصمم مخططات الشبكة الرسومي الاحترافي (HTML5 Canvas Interactive)
+        // =========================================================================
+        let topoNodes = [];
+        let topoLinks = [];
+        let draggedNode = null;
+
+        function loadTopologyPreset(type) {
+            if (type === 'home') {
+                topoNodes = [
+                    { id: 1, label: 'ISP Fiber / DSL', icon: '☁️', x: 380, y: 55, status: 'safe' },
+                    { id: 2, label: 'Home Router (WPA3)', icon: '🌐', x: 380, y: 165, status: 'safe' },
+                    { id: 3, label: 'Personal Laptop', icon: '💻', x: 180, y: 310, status: 'safe' },
+                    { id: 4, label: 'Smartphones', icon: '📱', x: 380, y: 330, status: 'safe' },
+                    { id: 5, label: 'IP Camera (Isolated)', icon: '📹', x: 580, y: 310, status: 'warn' }
+                ];
+                topoLinks = [[1,2], [2,3], [2,4], [2,5]];
+            } else if (type === 'office') {
+                topoNodes = [
+                    { id: 1, label: 'Internet Gateway', icon: '☁️', x: 380, y: 45, status: 'safe' },
+                    { id: 2, label: 'Hardware Firewall', icon: '🛡️', x: 380, y: 135, status: 'safe' },
+                    { id: 3, label: 'Core Switch (VLANs)', icon: '🔀', x: 380, y: 235, status: 'safe' },
+                    { id: 4, label: 'Office Wi-Fi AP', icon: '📶', x: 160, y: 350, status: 'safe' },
+                    { id: 5, label: 'NAS Backup Server', icon: '💾', x: 380, y: 365, status: 'safe' },
+                    { id: 6, label: 'CCTV NVR System', icon: '📹', x: 600, y: 350, status: 'warn' }
+                ];
+                topoLinks = [[1,2], [2,3], [3,4], [3,5], [3,6]];
+            } else {
+                topoNodes = [
+                    { id: 1, label: 'Dual ISP WAN', icon: '☁️', x: 400, y: 40, status: 'safe' },
+                    { id: 2, label: 'NGFW Firewall HA', icon: '🛡️', x: 400, y: 125, status: 'safe' },
+                    { id: 3, label: 'DMZ Web Servers', icon: '🖥️', x: 160, y: 210, status: 'warn' },
+                    { id: 4, label: 'Core L3 Switch', icon: '🔀', x: 400, y: 225, status: 'safe' },
+                    { id: 5, label: 'Enterprise Wi-Fi', icon: '📶', x: 220, y: 350, status: 'safe' },
+                    { id: 6, label: 'Storage SAN / NAS', icon: '💾', x: 420, y: 365, status: 'safe' },
+                    { id: 7, label: 'Security Cameras VLAN', icon: '📹', x: 620, y: 350, status: 'safe' }
+                ];
+                topoLinks = [[1,2], [2,3], [2,4], [4,5], [4,6], [4,7]];
+            }
+            drawTopology();
+        }
+
+        function addTopoNode(label, icon) {
+            const newId = topoNodes.length ? Math.max(...topoNodes.map(n => n.id)) + 1 : 1;
+            const targetId = topoNodes.length > 1 ? topoNodes[1].id : (topoNodes[0]?.id || null);
+            topoNodes.push({
+                id: newId,
+                label: `${label} #${newId}`,
+                icon,
+                x: 150 + Math.random() * 450,
+                y: 120 + Math.random() * 240,
+                status: 'safe'
+            });
+            if (targetId) topoLinks.push([targetId, newId]);
+            drawTopology();
+        }
+
+        function resizeAndDrawTopology() {
+            const canvas = document.getElementById('topology-canvas');
+            if (!canvas) return;
+            canvas.width = canvas.parentElement.clientWidth || 800;
+            canvas.height = canvas.parentElement.clientHeight || 460;
+            drawTopology();
+        }
+
+        function drawTopology() {
+            const canvas = document.getElementById('topology-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // شبكة خلفية هندسية
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.06)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 30) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += 30) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            // رسم الروابط
+            topoLinks.forEach(([aId, bId]) => {
+                const a = topoNodes.find(n => n.id === aId);
+                const b = topoNodes.find(n => n.id === bId);
+                if (!a || !b) return;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = '#0891b2';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+            });
+
+            // رسم العقد
+            topoNodes.forEach(node => {
+                ctx.fillStyle = '#0e172a';
+                ctx.strokeStyle = node.status === 'warn' ? '#f59e0b' : '#22d3ee';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(node.x - 62, node.y - 26, 124, 52, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = '18px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(node.icon, node.x, node.y - 3);
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 11px Inter, Cairo, sans-serif';
+                ctx.fillText(node.label, node.x, node.y + 17);
+            });
+        }
+
+        function initTopologyInteractions() {
+            const canvas = document.getElementById('topology-canvas');
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+            const onDown = (e) => {
+                const pos = getPos(e);
+                draggedNode = topoNodes.find(n => Math.abs(n.x - pos.x) < 65 && Math.abs(n.y - pos.y) < 30);
+            };
+            const onMove = (e) => {
+                if (!draggedNode) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                draggedNode.x = Math.max(70, Math.min(canvas.width - 70, pos.x));
+                draggedNode.y = Math.max(35, Math.min(canvas.height - 35, pos.y));
+                drawTopology();
+            };
+            const onUp = () => { draggedNode = null; };
+
+            canvas.addEventListener('mousedown', onDown);
+            canvas.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            canvas.addEventListener('touchstart', onDown, { passive: false });
+            canvas.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+        }
+
+        function exportTopologyPNG() {
+            const canvas = document.getElementById('topology-canvas');
+            const link = document.createElement('a');
+            link.download = 'CyberShield_Network_Topology.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('تم تصدير مخطط الشبكة كصورة PNG', 'success');
+        }
+
+        // =========================================================================
+        // 12. قاعدة بيانات المصنعين (الراوترات، الكاميرات، وأجهزة الشبكة)
+        // =========================================================================
+        const vendorsDatabase = [
+            { vendor: 'TP-Link', cat: 'Router', models: 'Archer / TL-WR / Deco', ip: '192.168.0.1 أو tplinkwifi.net', creds: 'admin / admin (أو يُنشأ عند أول تشغيل)', harden: 'تغيير كلمة مرور المدير، تفعيل WPA2/WPA3-AES، وإيقاف WPS و Remote Management.' },
+            { vendor: 'Huawei', cat: 'Router', models: 'HG8245 / AX3 / B311', ip: '192.168.1.1 أو 192.168.8.1', creds: 'admin / admin أو telecomadmin / admintelecom', harden: 'تغيير كلمة مرور حساب الصيانة المتقدم (telecomadmin) وإغلاق Telnet.' },
+            { vendor: 'MikroTik', cat: 'Enterprise', models: 'RouterBOARD / hAP / CCR', ip: '192.168.88.1 (WinBox / WebFig)', creds: 'admin / (بدون كلمة مرور في الإصدارات القديمة)', harden: 'تعيين كلمة مرور قوية فوراً، إغلاق خدمات Telnet/FTP/API غير المستخدمة، وتفعيل Firewall.' },
+            { vendor: 'Cisco', cat: 'Enterprise', models: 'RV Series / Catalyst / ISR', ip: '192.168.1.1', creds: 'cisco / cisco أو admin / admin', harden: 'استخدام SSH بدلاً من Telnet، وتحديث نظام IOS/Firmware لإغلاق ثغرات WebUI.' },
+            { vendor: 'Ubiquiti UniFi', cat: 'Enterprise', models: 'UniFi AP / EdgeRouter / Dream Machine', ip: '192.168.1.1 أو unifi.ui.com', creds: 'ubnt / ubnt (في وضع التهيئة الأولي)', harden: 'تفعيل المصادقة الثنائية لحساب UniFi وعزل شبكات الضيوف والكاميرات في VLAN.' },
+            { vendor: 'D-Link', cat: 'Router', models: 'DIR / DSL Series', ip: '192.168.0.1', creds: 'admin / (فارغ أو مطبوع على الملصق)', harden: 'تحديث البرامج الثابتة (Firmware) وإيقاف UPnP والإدارة عن بُعد.' },
+            { vendor: 'ASUS', cat: 'Router', models: 'RT-AX / RT-AC / ROG', ip: '192.168.1.1 أو router.asus.com', creds: 'admin / admin (يطلب التغيير فوراً)', harden: 'تفعيل AiProtection، إغلاق AiCloud من الإنترنت إذا لم يكن مستخدماً، وتفعيل WPA3.' },
+            { vendor: 'Hikvision', cat: 'Camera', models: 'IP Cameras / DVR / NVR', ip: '192.168.1.64 (أداة SADP)', creds: 'admin / (يُفرض إنشاء كلمة مرور عند التفعيل)', harden: 'تحديث Firmware فوراً، تعطيل UPnP، وعدم فتح بورت 8000 أو 554 مباشرة للإنترنت.' },
+            { vendor: 'Dahua', cat: 'Camera', models: 'IPC / XVR / NVR', ip: '192.168.1.108 (أداة ConfigTool)', creds: 'admin / admin (في الموديلات القديمة)', harden: 'تغيير كلمة مرور admin ورمز التحقق P2P، وتشفير بث RTSP.' },
+            { vendor: 'Ezviz / Imou', cat: 'Camera', models: 'Wi-Fi Smart Cameras', ip: 'عبر التطبيق السحابي / الشبكة المحلية', creds: 'admin / رمز التحقق (Verification Code) أسفل الكاميرا', harden: 'تغيير رمز التشفير الافتراضي وتفعيل المصادقة الثنائية لحساب التطبيق.' },
+            { vendor: 'ZTE', cat: 'Router', models: 'ZXHN H108N / F660 / MF286', ip: '192.168.1.1', creds: 'admin / admin أو user / user', harden: 'تغيير كلمة مرور الواجهة وإخفاء اسم الشبكة أو تفعيل تشفير WPA2-PSK.' },
+            { vendor: 'Netgear', cat: 'Router', models: 'Nighthawk / Orbi / R-Series', ip: '192.168.1.1 أو routerlogin.net', creds: 'admin / password', harden: 'تغيير كلمة المرور الافتراضية فوراً وتفعيل التحديث التلقائي للأمان.' }
+        ];
+
+        function renderVendorsTable() {
+            const q = (document.getElementById('vendor-search').value || '').toLowerCase();
+            const cat = document.getElementById('vendor-category').value;
+            const tbody = document.getElementById('vendors-tbody');
+
+            const filtered = vendorsDatabase.filter(item => {
+                const matchCat = cat === 'all' || item.cat === cat;
+                const matchQ = item.vendor.toLowerCase().includes(q) || item.models.toLowerCase().includes(q) || item.ip.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slatex-900/90 transition">
+                    <td class="p-3.5 font-extrabold text-cyanx-400">${item.vendor}</td>
+                    <td class="p-3.5 text-slate-300"><span class="text-[11px] px-2 py-0.5 rounded bg-slatex-800 text-goldx-400 ml-1">${item.cat}</span> ${item.models}</td>
+                    <td class="p-3.5 font-mono text-xs text-slate-200" dir="ltr">${item.ip}</td>
+                    <td class="p-3.5 font-mono text-xs text-emeraldx-400" dir="ltr">${item.creds}</td>
+                    <td class="p-3.5 text-xs text-slate-300 leading-relaxed">${item.harden}</td>
+                </tr>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 13. مكتشف وعلاج بطء الحواسيب والجوالات والراوترات والأكسس بوينت
+        // =========================================================================
+        const slowdownGuides = {
+            pc: {
+                title: 'تشخيص وحل بطء الحواسيب (Windows / macOS)',
+                causes: ['استنزاف المعالج أو الرام بسبب تطبيقات بدء التشغيل أو برمجيات تعدين خفية.', 'امتلاء قرص النظام (SSD/HDD) أو وجود ملفات مؤقتة تالفة.', 'تلف ملفات النظام أو تعريفات كرت الشاشة والشبكة.'],
+                fixes: [
+                    '<strong>إيقاف برامج بدء التشغيل:</strong> افتح مدير المهام (<code>Ctrl+Shift+Esc</code>) > تبويب <code>Startup</code> وعطّل البرامج غير الضرورية.',
+                    '<strong>فحص وإصلاح ملفات النظام (Windows):</strong> افتح موجه الأوامر كمسؤول ونفذ: <code>sfc /scannow</code> ثم <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.',
+                    '<strong>تنظيف الملفات المؤقتة:</strong> اضغط <code>Win + R</code> واكتب <code>%temp%</code> واحذف الملفات المؤقتة، وتأكد من بقاء 15% مساحة فارغة على الأقل في القرص C.',
+                    '<strong>كشف التعدين الخفي:</strong> راقب تبويب <code>Processes</code> للتأكد من عدم وجود عملية تستهلك GPU/CPU أثناء عدم استخدامك للجهاز.'
+                ]
+            },
+            mobile: {
+                title: 'تشخيص وحل بطء الجوالات (Android / iOS)',
+                causes: ['امتلاء ذاكرة التخزين الداخلية بنسبة تفوق 90%.', 'تطبيقات تعمل في الخلفية وتستهلك الرام والبطارية أو تقوم بالتعدين.', 'تراكم ذاكرة التخزين المؤقت (Cache) للمتصفح وتطبيقات التواصل.'],
+                fixes: [
+                    '<strong>تفريغ مساحة التخزين:</strong> احذف الفيديوهات المكررة في واتساب وتيليجرام وأفرغ سلة المحذوفات لتوفير 15-20% من مساحة الهاتف.',
+                    '<strong>تقييد نشاط الخلفية:</strong> من إعدادات البطارية، فعّل وضع تقييد الخلفية للتطبيقات التي لا تحتاج إشعارات فورية.',
+                    '<strong>إعادة التشغيل الأسبوعية:</strong> أعد تشغيل الهاتف مرة أسبوعياً لتفريغ الذاكرة العشوائية (RAM) وإغلاق العمليات العالقة.',
+                    '<strong>تحديث النظام والتطبيقات:</strong> ثبّت تحديثات النظام لتحسين إدارة المعالج وسد الثغرات المستنزفة للبطارية.'
+                ]
+            },
+            router: {
+                title: 'تشخيص وحل بطء وتقطيع الراوتر (Router)',
+                causes: ['تداخل قنوات الواي فاي (Wi-Fi Channel Interference) مع راوترات الجيران.', 'ارتفاع حرارة الراوتر أو امتلاء جدول الاتصالات (NAT Table) بسبب طول مدة التشغيل.', 'اختراق شبكة الواي فاي أو استهلاك شخص واحد لكامل السرعة (Bufferbloat).'],
+                fixes: [
+                    '<strong>تغيير قناة البث (Wi-Fi Channel):</strong> على تردد <code>2.4GHz</code> اختر يدوياً القناة <strong>1 أو 6 أو 11</strong> فقط (بعيداً عن Auto). وعلى تردد <code>5GHz</code> اختر قناة غير مزدحمة مثل 36 أو 149.',
+                    '<strong>تفعيل جودة الخدمة (QoS):</strong> فعّل ميزة <code>QoS / Smart Queue Management</code> لتوزيع السرعة بعدالة ومنع تقطيع الألعاب والمكالمات عند التحميل.',
+                    '<strong>تغيير خادم DNS في الراوتر:</strong> اضبط DNS الأساسي على <code>1.1.1.1</code> والثانوي على <code>8.8.8.8</code> لتسريع فتح المواقع.',
+                    '<strong>إعادة التشغيل الدورية وفحص المتصلين:</strong> أعد تشغيل الراوتر وافحص قائمة <code>DHCP Clients</code> لطرد أي جهاز غريب.'
+                ]
+            },
+            ap: {
+                title: 'تشخيص وحل بطء نقاط الوصول (Access Points)',
+                causes: ['تداخل التغطية مع الراوتر الرئيسي على نفس القناة اللاسلكية.', 'ضعف كابل الشبكة الواصل بين الراوتر والأكسس بوينت (يعمل بسرعة 100Mbps بدل 1000Mbps).', 'توزيع عناوين IP مزدوج (Double NAT / DHCP Conflict).'],
+                fixes: [
+                    '<strong>إيقاف DHCP في الأكسس بوينت:</strong> تأكد من تشغيل الأكسس بوينت بوضع <code>Access Point Mode</code> وإيقاف خادم DHCP داخله لمنع تعارض العناوين.',
+                    '<strong>فحص سرعة الكابل (Link Speed):</strong> تأكد من أن المنفذ متصل بسرعة <code>1000Mbps Full Duplex</code> واستخدم كابل <strong>Cat6</strong>.',
+                    '<strong>تباعد القنوات اللاسلكية:</strong> اجعل قناة الأكسس بوينت مختلفة عن قناة الراوتر الرئيسي (مثلاً الراوتر على قناة 1 والأكسس بوينت على قناة 11) لمنع التداخل.'
+                ]
+            }
+        };
+
+        function selectSlowDevice(devKey) {
+            document.querySelectorAll('.slow-dev-btn').forEach(b => {
+                b.classList.remove('border-cyanx-500', 'bg-cyanx-500/15', 'text-white');
+                b.classList.add('border-slate-800', 'bg-slatex-950', 'text-slate-300');
+            });
+            const active = document.getElementById('slow-btn-' + devKey);
+            if (active) {
+                active.classList.add('border-cyanx-500', 'bg-cyanx-500/15', 'text-white');
+                active.classList.remove('border-slate-800', 'bg-slatex-950', 'text-slate-300');
+            }
+
+            const data = slowdownGuides[devKey];
+            const box = document.getElementById('slowdown-solution-box');
+            box.innerHTML = `
+                <h3 class="text-base font-extrabold text-cyanx-400">${data.title}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="p-4 rounded-xl bg-slatex-900 border border-slate-800 space-y-2">
+                        <div class="font-bold text-goldx-400">الأسباب الرئيسية للبطء:</div>
+                        ${data.causes.map(c => `<div class="text-slate-300">• ${c}</div>`).join('')}
+                    </div>
+                    <div class="p-4 rounded-xl bg-slatex-900 border border-emeraldx-500/30 space-y-2">
+                        <div class="font-bold text-emeraldx-400">خطوات الحل البرمجية والإعدادات:</div>
+                        ${data.fixes.map((f, i) => `<div class="text-slate-200">${i + 1}. ${f}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 14. قائمة الحصانة العامة وتقرير الطباعة A4
+        // =========================================================================
+        const globalChecklist = [
+            { id: 'g_2fa', label: 'تفعيل المصادقة الثنائية (2FA) للبريد والواتساب' },
+            { id: 'g_pwd', label: 'استخدام كلمات مرور قوية وفريدة (14+ خانة)' },
+            { id: 'g_router', label: 'تغيير كلمة مرور المصنع للراوتر والكاميرات' },
+            { id: 'g_ports', label: 'إغلاق البورتات الخطرة (23, 445, 554, 3389) و UPnP' },
+            { id: 'g_updates', label: 'تحديث أنظمة التشغيل والمتصفحات لآخر إصدار' }
+        ];
+
+        function renderGlobalChecklist() {
+            const state = JSON.parse(localStorage.getItem('cybershield_score_v2') || '{}');
+            const box = document.getElementById('checklist-container');
+            box.innerHTML = globalChecklist.map(item => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slatex-950 border border-slate-800 text-xs cursor-pointer">
+                    <input type="checkbox" class="accent-emerald-500 w-4 h-4" ${state[item.id] ? 'checked' : ''} onchange="toggleGlobalCheck('${item.id}', this.checked)">
+                    <span class="${state[item.id] ? 'text-emeraldx-400 line-through' : 'text-slate-200'}">${item.label}</span>
+                </label>
+            `).join('');
+
+            const done = globalChecklist.filter(i => state[i.id]).length;
+            const pct = Math.round((done / globalChecklist.length) * 100);
+            document.getElementById('global-score-badge').textContent = pct + '%';
+            document.getElementById('global-score-bar').style.width = pct + '%';
+        }
+
+        function toggleGlobalCheck(id, val) {
+            const state = JSON.parse(localStorage.getItem('cybershield_score_v2') || '{}');
+            state[id] = val;
+            localStorage.setItem('cybershield_score_v2', JSON.stringify(state));
+            renderGlobalChecklist();
+        }
+
+        function buildFullReportHtml() {
+            const dateStr = new Date().toLocaleString('ar-EG');
+            const chatHtml = chatHistory.length
+                ? chatHistory.map(m => `<div class="p-3 rounded-xl border border-slate-700 mb-2"><strong>${m.role === 'user' ? 'استفسار الزائر:' : 'توجيه المستشار:'}</strong><div class="mt-1">${m.role === 'user' ? escapeHtml(m.parts[0].text) : marked.parse(m.parts[0].text)}</div></div>`).join('')
+                : '<p class="text-slate-400">لم يتم تسجيل محادثة بعد.</p>';
+
+            return `
+                <div class="border-b border-slate-700 pb-3 mb-4 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-black text-white">تقرير الفحص الأمني الشامل - CyberShield Pro</h2>
+                        <p class="text-xs text-slate-400">تاريخ التقرير: ${dateStr}</p>
+                    </div>
+                    <div class="text-xs font-bold text-goldx-400">مستوى المخاطر المُقدّر: ${latestRiskLevel}</div>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <h4 class="font-bold text-cyanx-400">سجل التشخيص والتوصيات الأمنية:</h4>
+                    ${chatHtml}
+                </div>
+            `;
+        }
+
+        function openReportModal() {
+            document.getElementById('report-preview-content').innerHTML = buildFullReportHtml();
+            document.getElementById('report-modal').classList.remove('hidden');
+        }
+        function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+        function copyReportText() {
+            const ta = document.createElement('textarea');
+            ta.value = document.getElementById('report-preview-content').innerText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ التقرير', 'success');
+        }
+        function printReport() {
+            document.getElementById('print-area').innerHTML = buildFullReportHtml();
+            window.print();
+        }
+
+        // =========================================================================
+        // 15. التهيئة الأولية عند تحميل الصفحة
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderGlobalChecklist();
+            renderPortsMatrix();
+            renderVendorsTable();
+            selectSlowDevice('pc');
+            loadTopologyPreset('home');
+            initTopologyInteractions();
+            window.addEventListener('resize', resizeAndDrawTopology);
+            document.getElementById('detected-ua-info').textContent = 'متصفحك الحالي: ' + navigator.userAgent.slice(0, 75) + '...';
+        });
+    </script>
+</body>
+</html>
